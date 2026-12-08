@@ -1,0 +1,35 @@
+services:
+  db:
+    image: docker.io/library/postgres:17-alpine
+    environment:
+      POSTGRES_DB: sostavok
+      POSTGRES_USER: sostavok
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sostavok_dev}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - sostavok-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "sostavok", "-d", "sostavok"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+  test-db:
+    profiles: ["test"]
+    image: docker.io/library/postgres:17-alpine
+    environment:
+      POSTGRES_DB: sostavok_test
+      POSTGRES_PASSWORD: sostavok_test
+    ports:
+      - "127.0.0.1:55432:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "sostavok_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  sostavok-db:
