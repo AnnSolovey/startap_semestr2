@@ -1,47 +1,23 @@
 {
-  "openapi": "3.0.3",
+  "openapi": "3.1.1",
   "info": {
-    "title": "СоставОК — серверный API",
-    "version": "1.0.0",
-    "description": "Статический снимок контракта, составленный по текущему коду API. Для актуального runtime-документа в Development используйте /openapi/v1.json."
+    "title": "Sostavok.Api | v1",
+    "version": "1.0.0"
   },
-  "tags": [
+  "servers": [
     {
-      "name": "Учётная запись"
-    },
-    {
-      "name": "Профиль"
-    },
-    {
-      "name": "Списки ингредиентов"
-    },
-    {
-      "name": "Товары и история"
-    },
-    {
-      "name": "Дополнительные методы"
-    },
-    {
-      "name": "Состояние"
+      "url": "http://127.0.0.1:5090/"
     }
   ],
   "paths": {
     "/health": {
       "get": {
         "tags": [
-          "Состояние"
+          "Sostavok.Api"
         ],
-        "summary": "Проверка доступности API",
         "responses": {
           "200": {
-            "description": "API доступен",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Health"
-                }
-              }
-            }
+            "description": "OK"
           }
         }
       }
@@ -49,47 +25,46 @@
     "/api/auth/register": {
       "post": {
         "tags": [
-          "Учётная запись"
+          "Auth"
         ],
-        "summary": "Регистрация пользователя",
-        "responses": {
-          "201": {
-            "description": "Профиль создан",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProfileDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Ошибка валидации",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationProblemDetails"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          }
-        },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/RegisterRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileDto"
+                }
               }
             }
           }
@@ -99,260 +74,147 @@
     "/api/auth/login": {
       "post": {
         "tags": [
-          "Учётная запись"
+          "Auth"
         ],
-        "summary": "Вход по e-mail и паролю",
-        "responses": {
-          "200": {
-            "description": "Выданы токены доступа",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AccessTokenResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Ошибка валидации",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationProblemDetails"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          }
-        },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/LoginRequest"
               }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
             }
-          }
-        }
-      }
-    },
-    "/api/auth/refresh": {
-      "post": {
-        "tags": [
-          "Учётная запись"
-        ],
-        "summary": "Обновление пары токенов",
+          },
+          "required": true
+        },
         "responses": {
           "200": {
-            "description": "Токены обновлены",
+            "description": "OK",
             "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessTokenResponse"
+                }
+              },
               "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessTokenResponse"
+                }
+              },
+              "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/AccessTokenResponse"
                 }
               }
             }
-          },
-          "400": {
-            "description": "Ошибка валидации",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationProblemDetails"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+          }
+        }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
           }
         },
+        "security": [
+          {
+            "Bearer": [ ]
+          },
+          {
+            "AccessCookie": [ ]
+          }
+        ]
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "tags": [
+          "Auth"
+        ],
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/RefreshRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessTokenResponse"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessTokenResponse"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessTokenResponse"
+                }
               }
             }
           }
         }
       }
     },
-    "/api/me": {
-      "get": {
-        "tags": [
-          "Профиль"
-        ],
-        "summary": "Получение профиля",
-        "responses": {
-          "200": {
-            "description": "Профиль пользователя",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProfileDto"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "BearerAuth": []
-          }
-        ]
-      },
-      "patch": {
-        "tags": [
-          "Профиль"
-        ],
-        "summary": "Изменение профиля",
-        "responses": {
-          "200": {
-            "description": "Профиль обновлён",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProfileDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Ошибка валидации",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationProblemDetails"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ProfileRequest"
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "BearerAuth": []
-          }
-        ]
-      }
-    },
-    "/api/me/password": {
-      "put": {
-        "tags": [
-          "Профиль"
-        ],
-        "summary": "Смена пароля",
-        "responses": {
-          "204": {
-            "description": "Пароль изменён"
-          },
-          "400": {
-            "description": "Ошибка валидации",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationProblemDetails"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ChangePasswordRequest"
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "BearerAuth": []
-          }
-        ]
-      }
-    },
     "/api/lists": {
       "get": {
         "tags": [
-          "Списки ингредиентов"
+          "Lists"
         ],
-        "summary": "Получение списков пользователя",
         "responses": {
           "200": {
-            "description": "Списки пользователя",
+            "description": "OK",
             "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ListDto"
+                  }
+                }
+              },
               "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ListDto"
+                  }
+                }
+              },
+              "text/json": {
                 "schema": {
                   "type": "array",
                   "items": {
@@ -361,84 +223,69 @@
                 }
               }
             }
-          },
-          "401": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
           }
         },
         "security": [
           {
-            "BearerAuth": []
+            "Bearer": [ ]
+          },
+          {
+            "AccessCookie": [ ]
           }
         ]
       },
       "post": {
         "tags": [
-          "Списки ингредиентов"
+          "Lists"
         ],
-        "summary": "Создание списка",
-        "responses": {
-          "201": {
-            "description": "Список создан",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ListDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Ошибка валидации",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationProblemDetails"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          }
-        },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/NameRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NameRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/NameRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListDto"
+                }
               }
             }
           }
         },
         "security": [
           {
-            "BearerAuth": []
+            "Bearer": [ ]
+          },
+          {
+            "AccessCookie": [ ]
           }
         ]
       }
@@ -446,41 +293,54 @@
     "/api/lists/{id}": {
       "get": {
         "tags": [
-          "Списки ингредиентов"
+          "Lists"
         ],
-        "summary": "Получение списка",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "description": "Список",
+            "description": "OK",
             "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListDto"
+                }
+              },
               "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListDto"
+                }
+              },
+              "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ListDto"
                 }
               }
             }
-          },
-          "401": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
           }
         },
+        "security": [
+          {
+            "Bearer": [ ]
+          },
+          {
+            "AccessCookie": [ ]
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "Lists"
+        ],
         "parameters": [
           {
             "name": "id",
@@ -492,42 +352,127 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NameRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NameRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/NameRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListDto"
+                }
+              }
+            }
+          }
+        },
         "security": [
           {
-            "BearerAuth": []
+            "Bearer": [ ]
+          },
+          {
+            "AccessCookie": [ ]
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Lists"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NameRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NameRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/NameRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          },
+          {
+            "AccessCookie": [ ]
           }
         ]
       },
       "delete": {
         "tags": [
-          "Списки ингредиентов"
+          "Lists"
         ],
-        "summary": "Удаление списка",
-        "responses": {
-          "204": {
-            "description": "Список удалён"
-          },
-          "401": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          }
-        },
         "parameters": [
           {
             "name": "id",
@@ -539,9 +484,17 @@
             }
           }
         ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
         "security": [
           {
-            "BearerAuth": []
+            "Bearer": [ ]
+          },
+          {
+            "AccessCookie": [ ]
           }
         ]
       }
@@ -549,71 +502,8 @@
     "/api/lists/{id}/items": {
       "post": {
         "tags": [
-          "Списки ингредиентов"
+          "Lists"
         ],
-        "summary": "Добавление ингредиента в список",
-        "responses": {
-          "200": {
-            "description": "Обновлённый список",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ListDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Ошибка валидации",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationProblemDetails"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          }
-        },
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/NameRequest"
-              }
-            }
-          }
-        },
         "parameters": [
           {
             "name": "id",
@@ -625,59 +515,61 @@
             }
           }
         ],
-        "security": [
-          {
-            "BearerAuth": []
-          }
-        ]
-      },
-      "delete": {
-        "tags": [
-          "Списки ингредиентов"
-        ],
-        "summary": "Удаление ингредиента из списка",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NameRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NameRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/NameRequest"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
-            "description": "Обновлённый список",
+            "description": "OK",
             "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListDto"
+                }
+              },
               "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListDto"
+                }
+              },
+              "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ListDto"
                 }
               }
             }
-          },
-          "400": {
-            "description": "Ошибка валидации",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationProblemDetails"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
           }
         },
+        "security": [
+          {
+            "Bearer": [ ]
+          },
+          {
+            "AccessCookie": [ ]
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Lists"
+        ],
         "parameters": [
           {
             "name": "id",
@@ -691,16 +583,39 @@
           {
             "name": "name",
             "in": "query",
-            "required": true,
             "schema": {
-              "type": "string",
-              "maxLength": 80
+              "type": "string"
             }
           }
         ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListDto"
+                }
+              }
+            }
+          }
+        },
         "security": [
           {
-            "BearerAuth": []
+            "Bearer": [ ]
+          },
+          {
+            "AccessCookie": [ ]
           }
         ]
       }
@@ -708,74 +623,56 @@
     "/api/scans": {
       "post": {
         "tags": [
-          "Товары и история"
+          "Products"
         ],
-        "summary": "Поиск товара, оценка состава и запись сканирования",
-        "responses": {
-          "200": {
-            "description": "Карточка товара с результатом проверки и записью истории",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HistoryDto"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Ошибка валидации",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationProblemDetails"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          }
-        },
         "requestBody": {
-          "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/ScanRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScanRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HistoryDto"
+                }
               }
             }
           }
         },
         "security": [
           {
-            "BearerAuth": []
+            "Bearer": [ ]
+          },
+          {
+            "AccessCookie": [ ]
           }
         ]
       }
@@ -783,65 +680,45 @@
     "/api/products": {
       "get": {
         "tags": [
-          "Товары и история"
+          "Products"
         ],
-        "summary": "Получение сохранённой карточки товара",
+        "parameters": [
+          {
+            "name": "barcode",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "description": "Карточка товара и результат проверки",
+            "description": "OK",
             "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductView"
+                }
+              },
               "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductView"
+                }
+              },
+              "text/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProductView"
                 }
               }
             }
-          },
-          "400": {
-            "description": "Ошибка валидации",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationProblemDetails"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
           }
         },
-        "parameters": [
-          {
-            "name": "barcode",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "maxLength": 64
-            }
-          }
-        ],
         "security": [
           {
-            "BearerAuth": []
+            "Bearer": [ ]
+          },
+          {
+            "AccessCookie": [ ]
           }
         ]
       }
@@ -849,14 +726,38 @@
     "/api/products/recommendations": {
       "get": {
         "tags": [
-          "Дополнительные методы"
+          "Products"
         ],
-        "summary": "Подбор дополнительных рекомендаций из каталога",
+        "parameters": [
+          {
+            "name": "barcode",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "description": "Подходящие товары",
+            "description": "OK",
             "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProductView"
+                  }
+                }
+              },
               "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ProductView"
+                  }
+                }
+              },
+              "text/json": {
                 "schema": {
                   "type": "array",
                   "items": {
@@ -865,52 +766,14 @@
                 }
               }
             }
-          },
-          "400": {
-            "description": "Ошибка валидации",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationProblemDetails"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
           }
         },
-        "parameters": [
-          {
-            "name": "barcode",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "maxLength": 64
-            }
-          }
-        ],
         "security": [
           {
-            "BearerAuth": []
+            "Bearer": [ ]
+          },
+          {
+            "AccessCookie": [ ]
           }
         ]
       }
@@ -918,14 +781,88 @@
     "/api/history": {
       "get": {
         "tags": [
-          "Товары и история"
+          "Products"
         ],
-        "summary": "Просмотр истории с поиском по названию товара",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32",
+              "default": 200
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          }
+        ],
         "responses": {
           "200": {
-            "description": "История пользователя",
+            "description": "OK",
             "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HistoryDto"
+                  }
+                }
+              },
               "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/HistoryDto"
+                  }
+                }
+              },
+              "text/json": {
                 "schema": {
                   "type": "array",
                   "items": {
@@ -934,69 +871,32 @@
                 }
               }
             }
-          },
-          "400": {
-            "description": "Ошибка валидации",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ValidationProblemDetails"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
           }
         },
-        "parameters": [
-          {
-            "name": "q",
-            "in": "query",
-            "required": false,
-            "description": "Подстрока для поиска по наименованию товара. Максимум 100 символов.",
-            "schema": {
-              "type": "string",
-              "maxLength": 100
-            }
-          }
-        ],
         "security": [
           {
-            "BearerAuth": []
+            "Bearer": [ ]
+          },
+          {
+            "AccessCookie": [ ]
           }
         ]
       },
       "delete": {
         "tags": [
-          "Товары и история"
+          "Products"
         ],
-        "summary": "Очистка истории пользователя",
         "responses": {
-          "204": {
-            "description": "История очищена"
-          },
-          "401": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
+          "200": {
+            "description": "OK"
           }
         },
         "security": [
           {
-            "BearerAuth": []
+            "Bearer": [ ]
+          },
+          {
+            "AccessCookie": [ ]
           }
         ]
       }
@@ -1004,34 +904,8 @@
     "/api/history/{id}": {
       "delete": {
         "tags": [
-          "Товары и история"
+          "Products"
         ],
-        "summary": "Удаление записи истории",
-        "responses": {
-          "204": {
-            "description": "Запись удалена"
-          },
-          "401": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Ошибка запроса",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          }
-        },
         "parameters": [
           {
             "name": "id",
@@ -1043,220 +917,283 @@
             }
           }
         ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
         "security": [
           {
-            "BearerAuth": []
+            "Bearer": [ ]
+          },
+          {
+            "AccessCookie": [ ]
+          }
+        ]
+      }
+    },
+    "/api/me": {
+      "get": {
+        "tags": [
+          "Profile"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          },
+          {
+            "AccessCookie": [ ]
+          }
+        ]
+      },
+      "patch": {
+        "tags": [
+          "Profile"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfileRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileDto"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileDto"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          },
+          {
+            "AccessCookie": [ ]
+          }
+        ]
+      }
+    },
+    "/api/me/password": {
+      "put": {
+        "tags": [
+          "Profile"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePasswordRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePasswordRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChangePasswordRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "Bearer": [ ]
+          },
+          {
+            "AccessCookie": [ ]
           }
         ]
       }
     }
   },
   "components": {
-    "securitySchemes": {
-      "BearerAuth": {
-        "type": "http",
-        "scheme": "bearer",
-        "description": "Access token из ответа авторизации."
-      }
-    },
     "schemas": {
-      "Health": {
-        "type": "object",
+      "AccessTokenResponse": {
         "required": [
-          "status"
-        ],
-        "properties": {
-          "status": {
-            "type": "string",
-            "example": "ok"
-          }
-        }
-      },
-      "RegisterRequest": {
-        "type": "object",
-        "required": [
-          "name",
-          "surname",
-          "email",
-          "password"
-        ],
-        "properties": {
-          "name": {
-            "type": "string",
-            "maxLength": 80
-          },
-          "surname": {
-            "type": "string",
-            "maxLength": 80
-          },
-          "email": {
-            "type": "string",
-            "format": "email",
-            "maxLength": 256
-          },
-          "password": {
-            "type": "string",
-            "minLength": 8,
-            "maxLength": 128,
-            "format": "password"
-          }
-        }
-      },
-      "LoginRequest": {
-        "type": "object",
-        "required": [
-          "email",
-          "password"
-        ],
-        "properties": {
-          "email": {
-            "type": "string",
-            "format": "email",
-            "maxLength": 256
-          },
-          "password": {
-            "type": "string",
-            "maxLength": 128,
-            "format": "password"
-          }
-        }
-      },
-      "RefreshRequest": {
-        "type": "object",
-        "required": [
+          "accessToken",
+          "expiresIn",
           "refreshToken"
         ],
-        "properties": {
-          "refreshToken": {
-            "type": "string",
-            "maxLength": 8192
-          }
-        }
-      },
-      "AccessTokenResponse": {
         "type": "object",
         "properties": {
           "tokenType": {
-            "type": "string",
-            "example": "Bearer"
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "accessToken": {
             "type": "string"
           },
           "expiresIn": {
-            "type": "integer",
-            "description": "Срок действия access-токена в секундах."
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
           },
           "refreshToken": {
             "type": "string"
           }
         }
       },
-      "ProfileRequest": {
-        "type": "object",
+      "AssessmentDto": {
         "required": [
-          "name",
-          "surname"
+          "status",
+          "lists"
         ],
+        "type": "object",
         "properties": {
-          "name": {
-            "type": "string",
-            "maxLength": 80
+          "status": {
+            "type": "string"
           },
-          "surname": {
-            "type": "string",
-            "maxLength": 80
-          },
-          "email": {
-            "type": "string",
-            "format": "email",
-            "maxLength": 256,
-            "nullable": true
-          },
-          "currentPassword": {
-            "type": "string",
-            "maxLength": 128,
-            "nullable": true
+          "lists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ListAssessment"
+            }
           }
         }
       },
       "ChangePasswordRequest": {
-        "type": "object",
         "required": [
           "currentPassword",
           "newPassword"
         ],
+        "type": "object",
         "properties": {
           "currentPassword": {
-            "type": "string",
-            "maxLength": 128,
-            "format": "password"
+            "type": "string"
           },
           "newPassword": {
-            "type": "string",
-            "minLength": 8,
-            "maxLength": 128,
-            "format": "password"
+            "type": "string"
           }
         }
       },
-      "ProfileDto": {
-        "type": "object",
+      "HistoryDto": {
         "required": [
           "id",
-          "name",
-          "surname",
-          "email"
+          "date",
+          "product",
+          "assessment",
+          "scanCount"
         ],
+        "type": "object",
         "properties": {
           "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "product": {
+            "$ref": "#/components/schemas/ProductDto"
+          },
+          "assessment": {
+            "$ref": "#/components/schemas/AssessmentDto"
+          },
+          "scanCount": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "ListAssessment": {
+        "required": [
+          "listId",
+          "name",
+          "found"
+        ],
+        "type": "object",
+        "properties": {
+          "listId": {
             "type": "string",
             "format": "uuid"
           },
           "name": {
             "type": "string"
           },
-          "surname": {
-            "type": "string"
-          },
-          "email": {
-            "type": "string",
-            "format": "email"
-          }
-        }
-      },
-      "NameRequest": {
-        "type": "object",
-        "required": [
-          "name"
-        ],
-        "properties": {
-          "name": {
-            "type": "string",
-            "maxLength": 80
-          }
-        }
-      },
-      "ScanRequest": {
-        "type": "object",
-        "required": [
-          "barcode"
-        ],
-        "properties": {
-          "barcode": {
-            "type": "string",
-            "maxLength": 64,
-            "description": "Штрих-код, считанный мобильным приложением."
+          "found": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
       "ListDto": {
-        "type": "object",
         "required": [
           "id",
           "name",
           "items"
         ],
+        "type": "object",
         "properties": {
           "id": {
             "type": "string",
@@ -1273,45 +1210,95 @@
           }
         }
       },
+      "LoginRequest": {
+        "required": [
+          "email",
+          "password"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "NameRequest": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        }
+      },
       "NutritionDto": {
+        "required": [
+          "kcal",
+          "proteins",
+          "fat",
+          "carbs"
+        ],
         "type": "object",
         "properties": {
           "kcal": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
           },
           "proteins": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
           },
           "fat": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
           },
           "carbs": {
-            "type": "number",
-            "format": "double",
-            "nullable": true
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
           }
         }
       },
       "ProductDto": {
-        "type": "object",
         "required": [
           "barcode",
           "name",
           "brand",
+          "image",
           "category",
           "emoji",
           "ingredients",
           "allergens",
           "traces",
           "nutrition",
-          "source"
+          "source",
+          "updatedAt"
         ],
+        "type": "object",
         "properties": {
           "barcode": {
             "type": "string"
@@ -1323,8 +1310,10 @@
             "type": "string"
           },
           "image": {
-            "type": "string",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "category": {
             "type": "string"
@@ -1345,148 +1334,163 @@
             "$ref": "#/components/schemas/NutritionDto"
           },
           "source": {
-            "type": "string",
-            "description": "Источник карточки продукта."
+            "type": "string"
           },
           "updatedAt": {
-            "type": "string",
-            "format": "date-time",
-            "nullable": true
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
           }
         }
       },
-      "ListAssessment": {
-        "type": "object",
+      "ProductView": {
         "required": [
-          "listId",
-          "name",
-          "found"
+          "product",
+          "assessment"
         ],
+        "type": "object",
         "properties": {
-          "listId": {
+          "product": {
+            "$ref": "#/components/schemas/ProductDto"
+          },
+          "assessment": {
+            "$ref": "#/components/schemas/AssessmentDto"
+          }
+        }
+      },
+      "ProfileDto": {
+        "required": [
+          "id",
+          "name",
+          "surname",
+          "email"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
             "type": "string",
             "format": "uuid"
           },
           "name": {
             "type": "string"
           },
-          "found": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
+          "surname": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
           }
         }
       },
-      "AssessmentDto": {
-        "type": "object",
+      "ProfileRequest": {
         "required": [
-          "status",
-          "lists"
+          "name",
+          "surname",
+          "email",
+          "currentPassword"
         ],
+        "type": "object",
         "properties": {
-          "status": {
-            "type": "string",
-            "enum": [
-              "matches",
-              "noMatches",
-              "insufficientData"
+          "name": {
+            "type": "string"
+          },
+          "surname": {
+            "type": "string"
+          },
+          "email": {
+            "type": [
+              "null",
+              "string"
             ]
           },
-          "lists": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ListAssessment"
-            }
+          "currentPassword": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
-      "ProductView": {
-        "type": "object",
+      "RefreshRequest": {
         "required": [
-          "product",
-          "assessment"
+          "refreshToken"
         ],
+        "type": "object",
         "properties": {
-          "product": {
-            "$ref": "#/components/schemas/ProductDto"
-          },
-          "assessment": {
-            "$ref": "#/components/schemas/AssessmentDto"
+          "refreshToken": {
+            "type": [
+              "null",
+              "string"
+            ]
           }
         }
       },
-      "HistoryDto": {
-        "type": "object",
+      "RegisterRequest": {
         "required": [
-          "id",
-          "date",
-          "product",
-          "assessment"
+          "name",
+          "surname",
+          "email",
+          "password"
         ],
-        "properties": {
-          "id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "date": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "product": {
-            "$ref": "#/components/schemas/ProductDto"
-          },
-          "assessment": {
-            "$ref": "#/components/schemas/AssessmentDto"
-          }
-        }
-      },
-      "ProblemDetails": {
         "type": "object",
         "properties": {
-          "type": {
-            "type": "string",
-            "nullable": true
+          "name": {
+            "type": "string"
           },
-          "title": {
-            "type": "string",
-            "nullable": true
+          "surname": {
+            "type": "string"
           },
-          "status": {
-            "type": "integer",
-            "nullable": true
+          "email": {
+            "type": "string"
           },
-          "detail": {
-            "type": "string",
-            "nullable": true
-          },
-          "instance": {
-            "type": "string",
-            "nullable": true
+          "password": {
+            "type": "string"
           }
         }
       },
-      "ValidationProblemDetails": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/ProblemDetails"
-          },
-          {
-            "type": "object",
-            "properties": {
-              "errors": {
-                "type": "object",
-                "additionalProperties": {
-                  "type": "array",
-                  "items": {
-                    "type": "string"
-                  }
-                }
-              }
-            }
+      "ScanRequest": {
+        "required": [
+          "barcode"
+        ],
+        "type": "object",
+        "properties": {
+          "barcode": {
+            "type": "string"
           }
-        ]
+        }
+      }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "http",
+        "description": "Access token из ответа /api/auth/login.",
+        "scheme": "bearer"
+      },
+      "AccessCookie": {
+        "type": "apiKey",
+        "description": "HttpOnly cookie access_token, устанавливаемая при входе.",
+        "name": "access_token",
+        "in": "cookie"
       }
     }
-  }
+  },
+  "tags": [
+    {
+      "name": "Sostavok.Api"
+    },
+    {
+      "name": "Auth"
+    },
+    {
+      "name": "Lists"
+    },
+    {
+      "name": "Products"
+    },
+    {
+      "name": "Profile"
+    }
+  ]
 }

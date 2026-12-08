@@ -26,7 +26,15 @@ public sealed class CatalogService(AppDbContext db, IHttpClientFactory clients, 
             return cached;
         }
 
-        var product = await Fetch(barcode, cancellationToken);
+        Product? product;
+        try
+        {
+            product = await FetchWithRetries(barcode, cancellationToken);
+        }
+        catch (CatalogUnavailableException) when (cached is not null)
+        {
+            return cached;
+        }
         if (product is null)
         {
             return null;
@@ -38,7 +46,8 @@ public sealed class CatalogService(AppDbContext db, IHttpClientFactory clients, 
             try
             {
                 await db.SaveChangesAsync(cancellationToken);
-                return product;
+                return await db.Products.AsNoTracking()
+                    .SingleAsync(item => item.Barcode == barcode, cancellationToken);
             }
             catch (DbUpdateException error) when (AppDbContext.IsUniqueViolation(error))
             {
@@ -63,12 +72,28 @@ public sealed class CatalogService(AppDbContext db, IHttpClientFactory clients, 
                     .SetProperty(item => item.UpdatedAt, product.UpdatedAt), cancellationToken);
             if (updated != 0)
             {
-                return product;
+                return await db.Products.AsNoTracking()
+                    .SingleAsync(item => item.Barcode == barcode, cancellationToken);
             }
         }
 
         return await db.Products.AsNoTracking()
             .SingleAsync(item => item.Barcode == barcode, cancellationToken);
+    }
+
+    private async Task<Product?> FetchWithRetries(string barcode, CancellationToken cancellationToken)
+    {
+        for (var attempt = 0; ; attempt++)
+        {
+            try
+            {
+                return await Fetch(barcode, cancellationToken);
+            }
+            catch (CatalogUnavailableException) when (attempt < 3)
+            {
+                await Task.Delay(TimeSpan.FromMilliseconds(100 * (attempt + 1)), cancellationToken);
+            }
+        }
     }
 
     private async Task<Product?> Fetch(string barcode, CancellationToken cancellationToken)

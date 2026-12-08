@@ -10,7 +10,8 @@ namespace Sostavok.Api.Controllers;
 [ApiController]
 [Authorize]
 [Route("api")]
-public sealed class ProductsController(AppDbContext db, CatalogService catalog, ProductChecks checks) : ControllerBase
+public sealed class ProductsController(AppDbContext db, CatalogService catalog, ProductChecks checks,
+    RequestThrottle throttle) : ControllerBase
 {
     private const int HistoryLimit = 200;
     private Guid UserId => Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
@@ -18,6 +19,13 @@ public sealed class ProductsController(AppDbContext db, CatalogService catalog, 
     [HttpPost("scans")]
     public async Task<ActionResult<HistoryDto>> Scan(ScanRequest request, CancellationToken cancellationToken)
     {
+        if (await throttle.RetryAfterSeconds(db, $"scan:{UserId}", 30, TimeSpan.FromMinutes(1), cancellationToken)
+            is { } retryAfter)
+        {
+            Response.Headers.RetryAfter = retryAfter.ToString();
+            return Problem(statusCode: StatusCodes.Status429TooManyRequests, title: "Too many scans");
+        }
+
         var barcode = request.Barcode.Trim();
         if (!CatalogService.IsBarcode(barcode))
         {
@@ -41,7 +49,7 @@ public sealed class ProductsController(AppDbContext db, CatalogService catalog, 
 
         var lists = await checks.LoadLists(UserId, cancellationToken);
         var entry = await RecordScan(barcode, cancellationToken);
-        return new HistoryDto(entry.Id, entry.Date, ProductDto.From(product), ProductChecks.Assess(product, lists));
+        return new HistoryDto(entry.Id, entry.Date, ProductDto.From(product), ProductChecks.Assess(product, lists), entry.ScanCount);
     }
 
     [HttpGet("products")]
@@ -92,11 +100,21 @@ public sealed class ProductsController(AppDbContext db, CatalogService catalog, 
     }
 
     [HttpGet("history")]
-    public async Task<ActionResult<HistoryDto[]>> GetHistory([FromQuery] string? q, CancellationToken cancellationToken)
+    public async Task<ActionResult<HistoryDto[]>> GetHistory([FromQuery] string? q, [FromQuery] int page = 1,
+        [FromQuery] int pageSize = 200, [FromQuery] int? limit = null, [FromQuery] int? offset = null,
+        CancellationToken cancellationToken = default)
     {
         if (q?.Length > 100)
         {
             ModelState.AddModelError("q", "Use up to 100 characters.");
+            return ValidationProblem(ModelState);
+        }
+
+        var take = limit ?? pageSize;
+        var skip = offset ?? (page > 0 && take > 0 ? (long)(page - 1) * take : -1);
+        if (take is < 1 or > HistoryLimit || skip < 0 || skip > int.MaxValue)
+        {
+            ModelState.AddModelError("page", $"Use page >= 1 and pageSize from 1 to {HistoryLimit}.");
             return ValidationProblem(ModelState);
         }
 
@@ -108,10 +126,10 @@ public sealed class ProductsController(AppDbContext db, CatalogService catalog, 
         }
 
         var entries = await query.OrderByDescending(entry => entry.Date).ThenByDescending(entry => entry.Id)
-            .Take(HistoryLimit).ToListAsync(cancellationToken);
+            .Skip((int)skip).Take(take).ToListAsync(cancellationToken);
         var lists = await checks.LoadLists(UserId, cancellationToken);
         return entries.Select(entry => new HistoryDto(
-            entry.Id, entry.Date, ProductDto.From(entry.Product), ProductChecks.Assess(entry.Product, lists))).ToArray();
+            entry.Id, entry.Date, ProductDto.From(entry.Product), ProductChecks.Assess(entry.Product, lists), entry.ScanCount)).ToArray();
     }
 
     [HttpDelete("history/{id:guid}")]
@@ -148,8 +166,12 @@ public sealed class ProductsController(AppDbContext db, CatalogService catalog, 
         var entry = await OwnedHistory.SingleOrDefaultAsync(item => item.Barcode == barcode, cancellationToken);
         if (entry is null)
         {
-            entry = new HistoryEntry { UserId = userId, Barcode = barcode };
+            entry = new HistoryEntry { UserId = userId, Barcode = barcode, ScanCount = 1 };
             db.History.Add(entry);
+        }
+        else
+        {
+            entry.ScanCount++;
         }
 
         entry.Date = DateTimeOffset.UtcNow;

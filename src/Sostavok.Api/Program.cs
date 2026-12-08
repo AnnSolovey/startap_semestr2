@@ -1,14 +1,75 @@
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.AspNetCore.OpenApi;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.OpenApi;
 using Sostavok.Api.Data;
 using Sostavok.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.KnownIPNetworks.Add(System.Net.IPNetwork.Parse("10.0.0.0/8"));
+    options.KnownIPNetworks.Add(System.Net.IPNetwork.Parse("172.16.0.0/12"));
+    options.ForwardLimit = 1;
+});
 builder.Services.AddProblemDetails();
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(options => options.AddDocumentTransformer((document, _, _) =>
+{
+    document.Components ??= new OpenApiComponents();
+    var securitySchemes = document.Components.SecuritySchemes ??= new Dictionary<string, IOpenApiSecurityScheme>();
+    securitySchemes["Bearer"] = new OpenApiSecurityScheme
+    {
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        Description = "Access token из ответа /api/auth/login."
+    };
+    securitySchemes["AccessCookie"] = new OpenApiSecurityScheme
+    {
+        Type = SecuritySchemeType.ApiKey,
+        In = ParameterLocation.Cookie,
+        Name = "access_token",
+        Description = "HttpOnly cookie access_token, устанавливаемая при входе."
+    };
+
+    foreach (var (path, pathItem) in document.Paths)
+    {
+        if (pathItem is null || path == "/health"
+            || path.StartsWith("/api/auth/", StringComparison.Ordinal) && path != "/api/auth/logout")
+        {
+            continue;
+        }
+
+        if (pathItem.Operations is not { } operations)
+        {
+            continue;
+        }
+
+        foreach (var operation in operations.Values)
+        {
+            if (operation is null)
+            {
+                continue;
+            }
+
+            operation.Security ??= [];
+            operation.Security.Add(new OpenApiSecurityRequirement
+            {
+                [new OpenApiSecuritySchemeReference("Bearer", document)] = []
+            });
+            operation.Security.Add(new OpenApiSecurityRequirement
+            {
+                [new OpenApiSecuritySchemeReference("AccessCookie", document)] = []
+            });
+        }
+    }
+
+    return Task.CompletedTask;
+}));
 builder.Services.AddAuthorization();
 builder.Services.AddDbContext<AppDbContext>((services, options) =>
 {
@@ -58,6 +119,7 @@ builder.Services.AddHttpClient("OpenFoodFacts", (services, client) =>
 });
 builder.Services.AddScoped<CatalogService>();
 builder.Services.AddScoped<ProductChecks>();
+builder.Services.AddSingleton<RequestThrottle>();
 
 var origins = builder.Configuration.GetSection("Cors:Origins").Get<string[]>() ?? [];
 if (origins.Length > 0)
@@ -68,6 +130,17 @@ if (origins.Length > 0)
 
 var app = builder.Build();
 app.UseExceptionHandler();
+app.UseForwardedHeaders();
+app.Use(async (context, next) =>
+{
+    if (!context.Request.Headers.ContainsKey("Authorization")
+        && context.Request.Cookies.TryGetValue("access_token", out var accessToken))
+    {
+        context.Request.Headers.Authorization = $"Bearer {accessToken}";
+    }
+
+    await next();
+});
 
 if (origins.Length > 0)
 {
@@ -75,18 +148,59 @@ if (origins.Length > 0)
 }
 
 app.UseAuthentication();
+app.Use(async (context, next) =>
+{
+    var path = context.Request.Path;
+    var anonymousAuthRoute = path == "/api/auth/register" || path == "/api/auth/login"
+        || path == "/api/auth/refresh";
+    if (!anonymousAuthRoute && context.User.Identity?.IsAuthenticated == true)
+    {
+        var signIn = context.RequestServices.GetRequiredService<SignInManager<AppUser>>();
+        if (await signIn.ValidateSecurityStampAsync(context.User) is null)
+        {
+            context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+            return;
+        }
+    }
+
+    await next();
+});
 app.UseAuthorization();
 app.MapControllers();
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwaggerUI(options =>
+    {
+        options.DocumentTitle = "СоставОК API";
+        options.SwaggerEndpoint("/openapi/v1.json", "СоставОК API v1");
+    });
 }
 
 if (app.Configuration.GetValue<bool>("Database:MigrateOnStartup"))
 {
     await using var scope = app.Services.CreateAsyncScope();
-    await scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.MigrateAsync();
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await db.Database.OpenConnectionAsync();
+    var connection = db.Database.GetDbConnection();
+    await using (var acquire = connection.CreateCommand())
+    {
+        acquire.CommandText = "SELECT pg_advisory_lock(735104219)";
+        await acquire.ExecuteScalarAsync();
+    }
+
+    try
+    {
+        await db.Database.MigrateAsync();
+    }
+    finally
+    {
+        await using var release = connection.CreateCommand();
+        release.CommandText = "SELECT pg_advisory_unlock(735104219)";
+        await release.ExecuteScalarAsync();
+        await db.Database.CloseConnectionAsync();
+    }
 }
 
 app.Run();

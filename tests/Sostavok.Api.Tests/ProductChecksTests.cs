@@ -8,6 +8,8 @@ public sealed class ProductChecksTests
 {
     [Theory]
     [InlineData("молока, соль", "", "", "Молоко", "matches")]
+    [InlineData("сухое цельное молоко, лактоза", "", "", "Молоко", "matches")]
+    [InlineData("сухое цельное молоко, лактоза", "", "", "лактоза", "matches")]
     [InlineData("вода", "en:milk", "", "Молоко", "matches")]
     [InlineData("", "", "en:milk", "Молоко", "matches")]
     [InlineData("", "en:eggs", "", "Молоко", "insufficientData")]

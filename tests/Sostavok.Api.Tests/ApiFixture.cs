@@ -1,5 +1,6 @@
 using System.Net;
 using System.Net.Http.Json;
+using System.Collections.Concurrent;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
@@ -15,6 +16,17 @@ public sealed class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
     private readonly string connectionString =
         Environment.GetEnvironmentVariable("SOSTAVOK_TEST_DB")
         ?? "Host=127.0.0.1;Port=55432;Database=sostavok_test;Username=postgres;Password=sostavok_test";
+    private readonly ConcurrentDictionary<string, int> catalogRequests = new(StringComparer.Ordinal);
+    private int testClientIp;
+
+    public int CatalogRequestCount(string barcode) => catalogRequests.GetValueOrDefault(barcode);
+
+    public HttpClient CreateTestClient()
+    {
+        var client = CreateClient();
+        client.DefaultRequestHeaders.Add("X-Forwarded-For", $"10.201.0.{Interlocked.Increment(ref testClientIp)}");
+        return client;
+    }
 
     public Task InitializeAsync() => ExecuteSchemaCommandAsync($"CREATE SCHEMA {schema}");
 
@@ -35,7 +47,7 @@ public sealed class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
                 ["Database:MigrateOnStartup"] = "true"
             }));
         builder.ConfigureServices(services => services.AddHttpClient("OpenFoodFacts")
-            .ConfigurePrimaryHttpMessageHandler(() => new CatalogStub()));
+            .ConfigurePrimaryHttpMessageHandler(() => new CatalogStub(catalogRequests)));
     }
 
     private async Task ExecuteSchemaCommandAsync(string sql)
@@ -46,12 +58,13 @@ public sealed class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
         await command.ExecuteNonQueryAsync();
     }
 
-    private sealed class CatalogStub : HttpMessageHandler
+    private sealed class CatalogStub(ConcurrentDictionary<string, int> requestCounts) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(
             HttpRequestMessage request, CancellationToken cancellationToken)
         {
             var code = request.RequestUri!.Segments[^1].TrimEnd('/');
+            requestCounts.AddOrUpdate(code, 1, (_, count) => count + 1);
             var response = code switch
             {
                 "00012345678905" => Product(new
@@ -71,6 +84,7 @@ public sealed class ApiFixture : WebApplicationFactory<Program>, IAsyncLifetime
                     allergens_tags = new[] { "en:milk" }
                 }),
                 "00012345678909" => throw new TaskCanceledException("Upstream timeout"),
+                "00012345678911" => throw new TaskCanceledException("Upstream timeout"),
                 "00012345678910" => Product(new { product_name = "Новый товар", ingredients_text = "salt" }),
                 _ => new HttpResponseMessage(HttpStatusCode.NotFound)
             };

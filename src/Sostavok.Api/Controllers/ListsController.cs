@@ -26,7 +26,7 @@ public sealed class ListsController(AppDbContext db) : ControllerBase
     public async Task<IActionResult> CreateList(NameRequest request, CancellationToken cancellationToken)
     {
         var name = request.Name.Trim();
-        var list = new IngredientList { UserId = UserId, Name = name, NormalizedName = name.ToUpperInvariant() };
+        var list = new IngredientList { UserId = UserId, Name = name, NormalizedName = Normalize(name) };
         db.Lists.Add(list);
         try
         {
@@ -48,6 +48,30 @@ public sealed class ListsController(AppDbContext db) : ControllerBase
         return list is null ? NotFound() : ListDto.From(list);
     }
 
+    [HttpPut("{id:guid}")]
+    [HttpPatch("{id:guid}")]
+    public async Task<ActionResult<ListDto>> RenameList(Guid id, NameRequest request, CancellationToken cancellationToken)
+    {
+        var list = await OwnedLists.Include(item => item.Items)
+            .SingleOrDefaultAsync(item => item.Id == id, cancellationToken);
+        if (list is null)
+        {
+            return NotFound();
+        }
+
+        list.Name = request.Name.Trim();
+        list.NormalizedName = Normalize(list.Name);
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+            return ListDto.From(list);
+        }
+        catch (DbUpdateException error) when (AppDbContext.IsUniqueViolation(error))
+        {
+            return Problem(statusCode: 409, title: "List already exists");
+        }
+    }
+
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> DeleteList(Guid id, CancellationToken cancellationToken)
     {
@@ -64,7 +88,7 @@ public sealed class ListsController(AppDbContext db) : ControllerBase
         }
 
         var name = request.Name.Trim();
-        db.ListItems.Add(new ListItem { ListId = id, Name = name, NormalizedName = name.ToUpperInvariant() });
+        db.ListItems.Add(new ListItem { ListId = id, Name = name, NormalizedName = Normalize(name) });
         try
         {
             await db.SaveChangesAsync(cancellationToken);
@@ -90,11 +114,13 @@ public sealed class ListsController(AppDbContext db) : ControllerBase
             return ValidationProblem(ModelState);
         }
 
-        var normalizedName = name.Trim().ToUpperInvariant();
+        var normalizedName = Normalize(name);
         var deleted = await db.ListItems.Where(item => item.ListId == id && item.NormalizedName == normalizedName
             && OwnedLists.Any(list => list.Id == item.ListId)).ExecuteDeleteAsync(cancellationToken);
         return deleted == 0 ? NotFound() : await GetList(id, cancellationToken);
     }
 
     private IQueryable<IngredientList> OwnedLists => db.Lists.Where(list => list.UserId == UserId);
+
+    private static string Normalize(string value) => value.Trim().Replace('ё', 'е').Replace('Ё', 'Е').ToUpperInvariant();
 }

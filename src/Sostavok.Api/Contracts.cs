@@ -13,7 +13,7 @@ public sealed record LoginRequest(
     [Required, EmailAddress, StringLength(256)] string Email,
     [Required, StringLength(128)] string Password);
 
-public sealed record RefreshRequest([Required, StringLength(8192)] string RefreshToken);
+public sealed record RefreshRequest([StringLength(8192)] string? RefreshToken);
 
 public sealed record ProfileRequest(
     [Required, StringLength(80)] string Name,
@@ -58,4 +58,4 @@ public sealed record AssessmentDto(string Status, ListAssessment[] Lists);
 
 public sealed record ProductView(ProductDto Product, AssessmentDto Assessment);
 
-public sealed record HistoryDto(Guid Id, DateTimeOffset Date, ProductDto Product, AssessmentDto Assessment);
+public sealed record HistoryDto(Guid Id, DateTimeOffset Date, ProductDto Product, AssessmentDto Assessment, int ScanCount);
