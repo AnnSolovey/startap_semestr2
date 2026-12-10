@@ -1,0 +1,1007 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="8954d875-cc9c-49b3-ae0a-91b07d7d1208" name="@fedora 2026-12-10 14:24:33" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-10T14:24:33.8029343+03:00" queuing="2026-12-10T14:24:33.8029344+03:00" start="2026-12-10T14:24:33.2264556+03:00" finish="2026-12-10T14:24:40.5831647+03:00" />
+  <TestSettings name="default" id="7915c580-aa52-4dc1-8670-1b13f7cb4e41">
+    <Deployment runDeploymentRoot="_fedora_2026-12-10_14_24_33" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="2cba0d36-5346-4aee-947d-1b6c6a4aba39" testId="3e3c0c9f-9e6f-29fd-2509-fc9e25abbf00" testName="Sostavok.Api.Tests.ApiTests.LoginAndScanLimitsReturn429AndResetAfterRetryWindow" computerName="fedora" duration="00:00:00.6892463" startTime="2026-12-10T14:24:39.6465621+03:00" endTime="2026-12-10T14:24:40.3361511+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2cba0d36-5346-4aee-947d-1b6c6a4aba39" />
+    <UnitTestResult executionId="cbb37f2a-63ff-4e9d-be8a-6512453dae35" testId="5adc4c5d-e372-6870-2410-9b9af318ff95" testName="Sostavok.Api.Tests.ProductChecksTests.HandlesNegationAndIncompleteLabels(ingredients: &quot;мука, ...&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;молоко&quot;, expected: &quot;insufficientData&quot;)" computerName="fedora" duration="00:00:00.0000217" startTime="2026-12-10T14:24:33.7731403+03:00" endTime="2026-12-10T14:24:33.7731755+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cbb37f2a-63ff-4e9d-be8a-6512453dae35" />
+    <UnitTestResult executionId="ef76e6c7-faee-48cc-b26d-bed33552c124" testId="b183b849-7acf-6624-5dbe-f6ef443c98eb" testName="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;Мёд, соль&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;  мед &quot;, expected: &quot;matches&quot;)" computerName="fedora" duration="00:00:00.0001172" startTime="2026-12-10T14:24:33.7438851+03:00" endTime="2026-12-10T14:24:33.7439321+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ef76e6c7-faee-48cc-b26d-bed33552c124" />
+    <UnitTestResult executionId="2dfe132c-d2a1-4d38-8e35-bc3799b32b57" testId="0e438b5b-24fe-058d-96b4-68a5737792d3" testName="Sostavok.Api.Tests.ProductChecksTests.HandlesNegationAndIncompleteLabels(ingredients: &quot;не содержит сахара и пшеницы&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;сахар&quot;, expected: &quot;insufficientData&quot;)" computerName="fedora" duration="00:00:00.0000181" startTime="2026-12-10T14:24:33.7733573+03:00" endTime="2026-12-10T14:24:33.7733934+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2dfe132c-d2a1-4d38-8e35-bc3799b32b57" />
+    <UnitTestResult executionId="8f34994d-96eb-416a-9002-84ff5c2e96ed" testId="ca826546-fbf5-7187-2b8e-0adfce1cb7bf" testName="Sostavok.Api.Tests.ProductChecksTests.SeparatesDeclaredIngredientsAndPossibleTraces(ingredients: &quot;соль&quot;, allergens: &quot;&quot;, traces: &quot;en:milk&quot;, direct: False, possible: True, composition: &quot;available&quot;)" computerName="fedora" duration="00:00:00.0000411" startTime="2026-12-10T14:24:33.7708934+03:00" endTime="2026-12-10T14:24:33.7709283+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8f34994d-96eb-416a-9002-84ff5c2e96ed" />
+    <UnitTestResult executionId="475e70dd-f3f2-4315-a6db-f93947d6c870" testId="a2c31891-c546-dfc4-cad5-152950a48c6d" testName="Sostavok.Api.Tests.ApiTests.ListsRejectDuplicatesAndProtectTheirOwner" computerName="fedora" duration="00:00:00.2942909" startTime="2026-12-10T14:24:39.0089594+03:00" endTime="2026-12-10T14:24:39.3035115+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="475e70dd-f3f2-4315-a6db-f93947d6c870" />
+    <UnitTestResult executionId="1ed5c18c-e556-43f2-b9e7-8d0d4f683586" testId="57cc7c4f-9b6f-dc6d-d70f-37ff49f31aa5" testName="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;молочная кислота, сахарин&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;сахар&quot;, expected: &quot;noMatches&quot;)" computerName="fedora" duration="00:00:00.0000251" startTime="2026-12-10T14:24:33.7695979+03:00" endTime="2026-12-10T14:24:33.7696379+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1ed5c18c-e556-43f2-b9e7-8d0d4f683586" />
+    <UnitTestResult executionId="81ad5f28-8806-4850-bc7f-6fc294afe6c5" testId="faeb8c18-6177-e56e-ed36-2765bd20d583" testName="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;вода&quot;, allergens: &quot;en:milk&quot;, traces: &quot;&quot;, term: &quot;Молоко&quot;, expected: &quot;matches&quot;)" computerName="fedora" duration="00:00:00.0000487" startTime="2026-12-10T14:24:33.7436887+03:00" endTime="2026-12-10T14:24:33.7437228+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="81ad5f28-8806-4850-bc7f-6fc294afe6c5" />
+    <UnitTestResult executionId="ca76f1cb-41df-490f-a87f-8ee36b58fab9" testId="106626b5-6636-a426-87ae-d5e582bf12e2" testName="Sostavok.Api.Tests.ApiTests.ConcurrentScansOfNewProductKeepASingleHistoryEntry" computerName="fedora" duration="00:00:00.1395404" startTime="2026-12-10T14:24:40.3363870+03:00" endTime="2026-12-10T14:24:40.4763787+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ca76f1cb-41df-490f-a87f-8ee36b58fab9" />
+    <UnitTestResult executionId="d14834f8-a7ad-431b-9f6a-675c0122646c" testId="f3365fda-8db3-57ee-98ff-7884abf8e93a" testName="Sostavok.Api.Tests.ProductChecksTests.HandlesNegationAndIncompleteLabels(ingredients: &quot;вода, сироп топинамбура&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;сахар&quot;, expected: &quot;noMatches&quot;)" computerName="fedora" duration="00:00:00.0000237" startTime="2026-12-10T14:24:33.7732442+03:00" endTime="2026-12-10T14:24:33.7732794+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d14834f8-a7ad-431b-9f6a-675c0122646c" />
+    <UnitTestResult executionId="f85410a7-c451-4d5b-acac-33859eed8e8e" testId="aff2bc94-c7e2-f10a-bade-7c5a835aef61" testName="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;сухое цельное молоко, лактоза&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;лактоза&quot;, expected: &quot;matches&quot;)" computerName="fedora" duration="00:00:00.0000236" startTime="2026-12-10T14:24:33.7440985+03:00" endTime="2026-12-10T14:24:33.7441421+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f85410a7-c451-4d5b-acac-33859eed8e8e" />
+    <UnitTestResult executionId="166fed54-971f-41c2-8c95-2aa246b1eea1" testId="6e3a2695-60cd-610d-ec07-dbe51095aa7d" testName="Sostavok.Api.Tests.ProductChecksTests.SeparatesDeclaredIngredientsAndPossibleTraces(ingredients: &quot;молоко (в составе начинки). Может содержать молоко&quot;···, allergens: &quot;&quot;, traces: &quot;&quot;, direct: True, possible: True, composition: &quot;available&quot;)" computerName="fedora" duration="00:00:00.0136030" startTime="2026-12-10T14:24:33.7704280+03:00" endTime="2026-12-10T14:24:33.7704635+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="166fed54-971f-41c2-8c95-2aa246b1eea1" />
+    <UnitTestResult executionId="c0715a1a-e401-41b3-9355-907d306723a6" testId="ae462426-7d18-452e-b8f7-797bdd6d0e46" testName="Sostavok.Api.Tests.ApiTests.CatalogDistinguishesMissingProductsTimeoutsAndIncompleteIngredients" computerName="fedora" duration="00:00:02.0823934" startTime="2026-12-10T14:24:36.1209318+03:00" endTime="2026-12-10T14:24:38.2038969+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c0715a1a-e401-41b3-9355-907d306723a6" />
+    <UnitTestResult executionId="3b59ebe7-306d-4ae2-821c-8471d642ea12" testId="a194eaae-b129-326c-22ef-2eeac3083e42" testName="Sostavok.Api.Tests.ApiTests.RegistrationLoginRefreshAndProfile" computerName="fedora" duration="00:00:00.3506218" startTime="2026-12-10T14:24:38.6580058+03:00" endTime="2026-12-10T14:24:39.0084483+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3b59ebe7-306d-4ae2-821c-8471d642ea12" />
+    <UnitTestResult executionId="634d63d1-29df-493a-ba81-66fd6e965a45" testId="43dd8ccd-3229-d4ab-2ce9-7c13dacba570" testName="Sostavok.Api.Tests.ProductChecksTests.HandlesNegationAndIncompleteLabels(ingredients: &quot;без молока, соль&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;молоко&quot;, expected: &quot;noMatches&quot;)" computerName="fedora" duration="00:00:00.0000281" startTime="2026-12-10T14:24:33.7729288+03:00" endTime="2026-12-10T14:24:33.7729648+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="634d63d1-29df-493a-ba81-66fd6e965a45" />
+    <UnitTestResult executionId="c11163ce-70d2-4deb-9619-d7dfbbc530cd" testId="2a92fae8-578d-e615-e633-a506a0792191" testName="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;&quot;, allergens: &quot;&quot;, traces: &quot;en:milk&quot;, term: &quot;Молоко&quot;, expected: &quot;matches&quot;)" computerName="fedora" duration="00:00:00.0000374" startTime="2026-12-10T14:24:33.7697132+03:00" endTime="2026-12-10T14:24:33.7697465+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c11163ce-70d2-4deb-9619-d7dfbbc530cd" />
+    <UnitTestResult executionId="5ca14adc-325f-45d6-aa95-c12281193dcb" testId="1cac9583-f705-b012-cf02-e18a8a5034c8" testName="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;масло какао, соль&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;масло какао&quot;, expected: &quot;matches&quot;)" computerName="fedora" duration="00:00:00.0000252" startTime="2026-12-10T14:24:33.7437914+03:00" endTime="2026-12-10T14:24:33.7438218+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5ca14adc-325f-45d6-aa95-c12281193dcb" />
+    <UnitTestResult executionId="66c40d29-2518-4f77-bdf0-c05898c78eee" testId="754f8442-01a2-ca9c-f68d-7f7a11fed8b6" testName="Sostavok.Api.Tests.ApiTests.CardAndRecommendationsDoNotRecordScans" computerName="fedora" duration="00:00:01.9108717" startTime="2026-12-10T14:24:33.8369677+03:00" endTime="2026-12-10T14:24:35.7510688+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="66c40d29-2518-4f77-bdf0-c05898c78eee" />
+    <UnitTestResult executionId="436e5fa4-82d2-448c-bd7c-330d8b98d188" testId="1f9797ac-c4b1-a2a4-80b3-66b46e059c32" testName="Sostavok.Api.Tests.ProductChecksTests.HandlesNegationAndIncompleteLabels(ingredients: &quot;начинка (пшеничной муки, соль)&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;пшеница&quot;, expected: &quot;matches&quot;)" computerName="fedora" duration="00:00:00.0002305" startTime="2026-12-10T14:24:33.7727201+03:00" endTime="2026-12-10T14:24:33.7727565+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="436e5fa4-82d2-448c-bd7c-330d8b98d188" />
+    <UnitTestResult executionId="c29741c0-7c6b-44ec-a754-846834f4ea78" testId="1ced6a9e-1d09-e264-3f21-4f4a12e90638" testName="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;сухое цельное молоко, лактоза&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;Молоко&quot;, expected: &quot;matches&quot;)" computerName="fedora" duration="00:00:00.0000237" startTime="2026-12-10T14:24:33.7692547+03:00" endTime="2026-12-10T14:24:33.7693421+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c29741c0-7c6b-44ec-a754-846834f4ea78" />
+    <UnitTestResult executionId="69e369c5-ef03-44ab-b9b7-a0317ccab5d7" testId="fede6654-d7ba-28b7-fdf2-77796c761a69" testName="Sostavok.Api.Tests.ProductChecksTests.SeparatesDeclaredIngredientsAndPossibleTraces(ingredients: &quot;соль, ...&quot;, allergens: &quot;en:milk&quot;, traces: &quot;&quot;, direct: True, possible: False, composition: &quot;partial&quot;)" computerName="fedora" duration="00:00:00.0000444" startTime="2026-12-10T14:24:33.7725445+03:00" endTime="2026-12-10T14:24:33.7725910+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="69e369c5-ef03-44ab-b9b7-a0317ccab5d7" />
+    <UnitTestResult executionId="517c8859-80a8-45a2-9a48-345052e1f62f" testId="50495c27-17d7-abe4-8bf4-c351aabf5f5a" testName="Sostavok.Api.Tests.ProductChecksTests.SeparatesDeclaredIngredientsAndPossibleTraces(ingredients: &quot;состав не указан&quot;, allergens: &quot;&quot;, traces: &quot;en:milk&quot;, direct: False, possible: True, composition: &quot;missing&quot;)" computerName="fedora" duration="00:00:00.0004613" startTime="2026-12-10T14:24:33.7705317+03:00" endTime="2026-12-10T14:24:33.7705642+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="517c8859-80a8-45a2-9a48-345052e1f62f" />
+    <UnitTestResult executionId="77eab655-2e37-40b6-a6d0-e6bdce1850d5" testId="11fb4f14-1c4e-d776-7acc-e7dc62ce4102" testName="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;молочная кислота, сахарин&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;Молоко&quot;, expected: &quot;noMatches&quot;)" computerName="fedora" duration="00:00:00.0000439" startTime="2026-12-10T14:24:33.7442953+03:00" endTime="2026-12-10T14:24:33.7443279+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="77eab655-2e37-40b6-a6d0-e6bdce1850d5" />
+    <UnitTestResult executionId="0727fad2-9dc8-4696-86e3-5a09a5f9c038" testId="861645e9-86e9-5284-112d-481def640b9b" testName="Sostavok.Api.Tests.ApiTests.CachedScansMeetTheTC13ResponseTimeTarget" computerName="fedora" duration="00:00:00.2005106" startTime="2026-12-10T14:24:39.3037087+03:00" endTime="2026-12-10T14:24:39.5047749+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0727fad2-9dc8-4696-86e3-5a09a5f9c038">
+      <Output>
+        <StdOut>TC-13 cached scan p95: 8.89 ms over 20 requests.</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="5521f888-4eef-4f2c-a0ea-4aa98ad21044" testId="c56ce5ad-252b-7fb7-6e6b-6d9e375ccbb6" testName="Sostavok.Api.Tests.ProductChecksTests.SeparatesDeclaredIngredientsAndPossibleTraces(ingredients: &quot;соль. Может содержать следы: орехи, молоко.&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, direct: False, possible: True, composition: &quot;available&quot;)" computerName="fedora" duration="00:00:00.0000553" startTime="2026-12-10T14:24:33.7707091+03:00" endTime="2026-12-10T14:24:33.7707423+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5521f888-4eef-4f2c-a0ea-4aa98ad21044" />
+    <UnitTestResult executionId="e6062227-2eae-4680-a5c1-d85c43583bc5" testId="d36ea8df-1182-ecc3-f2e3-4a97aaa69480" testName="Sostavok.Api.Tests.ApiTests.SessionRevocationLeavesTheAccountAndListsIntact" computerName="fedora" duration="00:00:00.1405404" startTime="2026-12-10T14:24:39.5049859+03:00" endTime="2026-12-10T14:24:39.6461203+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e6062227-2eae-4680-a5c1-d85c43583bc5" />
+    <UnitTestResult executionId="522d4533-34a0-4b71-add5-39ad6ceeeb46" testId="e5330657-6c8e-06d4-8fb1-ab78d11954a6" testName="Sostavok.Api.Tests.ProductChecksTests.SeparatesDeclaredIngredientsAndPossibleTraces(ingredients: &quot;соль. Не содержит следов молока.&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, direct: False, possible: False, composition: &quot;available&quot;)" computerName="fedora" duration="00:00:00.0000798" startTime="2026-12-10T14:24:33.7706224+03:00" endTime="2026-12-10T14:24:33.7706534+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="522d4533-34a0-4b71-add5-39ad6ceeeb46" />
+    <UnitTestResult executionId="bdc5e4b4-b8e8-4e4c-ac59-da62fc2ba15f" testId="1b329b73-9738-c5b7-3963-38c5c0806c57" testName="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;вода, лецитин (соевый)&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;Соя&quot;, expected: &quot;matches&quot;)" computerName="fedora" duration="00:00:00.0000290" startTime="2026-12-10T14:24:33.7440055+03:00" endTime="2026-12-10T14:24:33.7440398+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bdc5e4b4-b8e8-4e4c-ac59-da62fc2ba15f" />
+    <UnitTestResult executionId="7ca0d96c-462f-4409-a721-f61c0fd94155" testId="e7a08649-d568-8a56-9bea-de9be136778b" testName="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;молока, соль&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;Молоко&quot;, expected: &quot;matches&quot;)" computerName="fedora" duration="00:00:00.0149422" startTime="2026-12-10T14:24:33.7147042+03:00" endTime="2026-12-10T14:24:33.7341324+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7ca0d96c-462f-4409-a721-f61c0fd94155" />
+    <UnitTestResult executionId="27a8d16c-45ac-4ebb-9326-cdd803351757" testId="dc3a67d9-a554-66d4-5146-3430a6963968" testName="Sostavok.Api.Tests.ApiTests.HistoryPrunesTheOldestEntryAfterTheLimit" computerName="fedora" duration="00:00:00.2538292" startTime="2026-12-10T14:24:38.4026352+03:00" endTime="2026-12-10T14:24:38.6570152+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="27a8d16c-45ac-4ebb-9326-cdd803351757">
+      <Output>
+        <StdOut>TC-13 history page p95: 16.65 ms over 20 requests.</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="9d9c96ea-1505-449c-8f65-b2fc88c8ae1a" testId="653d2ddc-25f6-a957-8f68-e077d38e4eab" testName="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;&quot;, allergens: &quot;en:eggs&quot;, traces: &quot;&quot;, term: &quot;Молоко&quot;, expected: &quot;insufficientData&quot;)" computerName="fedora" duration="00:00:00.0010097" startTime="2026-12-10T14:24:33.7432068+03:00" endTime="2026-12-10T14:24:33.7432827+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9d9c96ea-1505-449c-8f65-b2fc88c8ae1a" />
+    <UnitTestResult executionId="d1b283e4-97a2-4a7f-892c-8e1439679d3d" testId="5402f0e9-6fad-6498-d4a9-e174436df071" testName="Sostavok.Api.Tests.ProductChecksTests.SeparatesDeclaredIngredientsAndPossibleTraces(ingredients: &quot;соль. Содержит казеинат натрия.&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, direct: True, possible: False, composition: &quot;available&quot;)" computerName="fedora" duration="00:00:00.0000478" startTime="2026-12-10T14:24:33.7707995+03:00" endTime="2026-12-10T14:24:33.7708363+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d1b283e4-97a2-4a7f-892c-8e1439679d3d" />
+    <UnitTestResult executionId="ee3fbe9e-425e-4bd1-abaa-a6237400875e" testId="111ed6d8-56e9-d9a7-ad9c-eb95bdd99273" testName="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;подсолнечное масло, лук&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;соль&quot;, expected: &quot;noMatches&quot;)" computerName="fedora" duration="00:00:00.0001700" startTime="2026-12-10T14:24:33.7442052+03:00" endTime="2026-12-10T14:24:33.7442370+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ee3fbe9e-425e-4bd1-abaa-a6237400875e" />
+    <UnitTestResult executionId="8f91c896-1268-49de-9361-49efba5ca75a" testId="b25bf7d2-3953-af91-8dd0-f181d1d5fb55" testName="Sostavok.Api.Tests.ApiTests.EmailChangeRequiresTheCurrentPasswordAndKeepsTheSameAccount" computerName="fedora" duration="00:00:00.1978436" startTime="2026-12-10T14:24:38.2043631+03:00" endTime="2026-12-10T14:24:38.4024212+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8f91c896-1268-49de-9361-49efba5ca75a" />
+    <UnitTestResult executionId="acf372ec-403f-4cf4-8adf-879f272f7fa5" testId="c212ab46-2f8d-062d-714d-03ff61cbb6e8" testName="Sostavok.Api.Tests.ApiTests.ScanUsesListsAndHistoryKeepsOneRecentEntryPerProduct" computerName="fedora" duration="00:00:00.3679104" startTime="2026-12-10T14:24:35.7522666+03:00" endTime="2026-12-10T14:24:36.1206207+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="acf372ec-403f-4cf4-8adf-879f272f7fa5" />
+    <UnitTestResult executionId="fec920eb-1922-4a6d-aa80-d3f55321476a" testId="8645002a-1fb7-10e1-2a63-f925b19f14d6" testName="Sostavok.Api.Tests.ProductChecksTests.HandlesNegationAndIncompleteLabels(ingredients: &quot;маслом арахиса, соль&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;арахис&quot;, expected: &quot;matches&quot;)" computerName="fedora" duration="00:00:00.0000753" startTime="2026-12-10T14:24:33.7730263+03:00" endTime="2026-12-10T14:24:33.7730615+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fec920eb-1922-4a6d-aa80-d3f55321476a" />
+    <UnitTestResult executionId="402bf68e-9384-4e85-bd95-4743cdc51996" testId="58dcd840-cde3-54d8-d126-94a94b997465" testName="Sostavok.Api.Tests.ProductChecksTests.HandlesNegationAndIncompleteLabels(ingredients: &quot;соль, недоступно&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;рыба&quot;, expected: &quot;insufficientData&quot;)" computerName="fedora" duration="00:00:00.0002386" startTime="2026-12-10T14:24:33.7728258+03:00" endTime="2026-12-10T14:24:33.7728611+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="402bf68e-9384-4e85-bd95-4743cdc51996" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;&quot;, allergens: &quot;&quot;, traces: &quot;en:milk&quot;, term: &quot;Молоко&quot;, expected: &quot;matches&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="2a92fae8-578d-e615-e633-a506a0792191">
+      <Execution id="c11163ce-70d2-4deb-9619-d7dfbbc530cd" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="UsesWholeWordsAndRecognizesKnownTerms" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;вода, лецитин (соевый)&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;Соя&quot;, expected: &quot;matches&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="1b329b73-9738-c5b7-3963-38c5c0806c57">
+      <Execution id="bdc5e4b4-b8e8-4e4c-ac59-da62fc2ba15f" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="UsesWholeWordsAndRecognizesKnownTerms" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ApiTests.SessionRevocationLeavesTheAccountAndListsIntact" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="d36ea8df-1182-ecc3-f2e3-4a97aaa69480">
+      <Execution id="e6062227-2eae-4680-a5c1-d85c43583bc5" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ApiTests" name="SessionRevocationLeavesTheAccountAndListsIntact" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ApiTests.ConcurrentScansOfNewProductKeepASingleHistoryEntry" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="106626b5-6636-a426-87ae-d5e582bf12e2">
+      <Execution id="ca76f1cb-41df-490f-a87f-8ee36b58fab9" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ApiTests" name="ConcurrentScansOfNewProductKeepASingleHistoryEntry" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.HandlesNegationAndIncompleteLabels(ingredients: &quot;вода, сироп топинамбура&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;сахар&quot;, expected: &quot;noMatches&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="f3365fda-8db3-57ee-98ff-7884abf8e93a">
+      <Execution id="d14834f8-a7ad-431b-9f6a-675c0122646c" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="HandlesNegationAndIncompleteLabels" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;&quot;, allergens: &quot;en:eggs&quot;, traces: &quot;&quot;, term: &quot;Молоко&quot;, expected: &quot;insufficientData&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="653d2ddc-25f6-a957-8f68-e077d38e4eab">
+      <Execution id="9d9c96ea-1505-449c-8f65-b2fc88c8ae1a" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="UsesWholeWordsAndRecognizesKnownTerms" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;молока, соль&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;Молоко&quot;, expected: &quot;matches&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="e7a08649-d568-8a56-9bea-de9be136778b">
+      <Execution id="7ca0d96c-462f-4409-a721-f61c0fd94155" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="UsesWholeWordsAndRecognizesKnownTerms" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;подсолнечное масло, лук&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;соль&quot;, expected: &quot;noMatches&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="111ed6d8-56e9-d9a7-ad9c-eb95bdd99273">
+      <Execution id="ee3fbe9e-425e-4bd1-abaa-a6237400875e" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="UsesWholeWordsAndRecognizesKnownTerms" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.SeparatesDeclaredIngredientsAndPossibleTraces(ingredients: &quot;соль, ...&quot;, allergens: &quot;en:milk&quot;, traces: &quot;&quot;, direct: True, possible: False, composition: &quot;partial&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="fede6654-d7ba-28b7-fdf2-77796c761a69">
+      <Execution id="69e369c5-ef03-44ab-b9b7-a0317ccab5d7" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="SeparatesDeclaredIngredientsAndPossibleTraces" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.HandlesNegationAndIncompleteLabels(ingredients: &quot;соль, недоступно&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;рыба&quot;, expected: &quot;insufficientData&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="58dcd840-cde3-54d8-d126-94a94b997465">
+      <Execution id="402bf68e-9384-4e85-bd95-4743cdc51996" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="HandlesNegationAndIncompleteLabels" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;молочная кислота, сахарин&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;Молоко&quot;, expected: &quot;noMatches&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="11fb4f14-1c4e-d776-7acc-e7dc62ce4102">
+      <Execution id="77eab655-2e37-40b6-a6d0-e6bdce1850d5" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="UsesWholeWordsAndRecognizesKnownTerms" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ApiTests.ScanUsesListsAndHistoryKeepsOneRecentEntryPerProduct" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="c212ab46-2f8d-062d-714d-03ff61cbb6e8">
+      <Execution id="acf372ec-403f-4cf4-8adf-879f272f7fa5" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ApiTests" name="ScanUsesListsAndHistoryKeepsOneRecentEntryPerProduct" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.HandlesNegationAndIncompleteLabels(ingredients: &quot;начинка (пшеничной муки, соль)&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;пшеница&quot;, expected: &quot;matches&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="1f9797ac-c4b1-a2a4-80b3-66b46e059c32">
+      <Execution id="436e5fa4-82d2-448c-bd7c-330d8b98d188" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="HandlesNegationAndIncompleteLabels" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;сухое цельное молоко, лактоза&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;лактоза&quot;, expected: &quot;matches&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="aff2bc94-c7e2-f10a-bade-7c5a835aef61">
+      <Execution id="f85410a7-c451-4d5b-acac-33859eed8e8e" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="UsesWholeWordsAndRecognizesKnownTerms" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;масло какао, соль&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;масло какао&quot;, expected: &quot;matches&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="1cac9583-f705-b012-cf02-e18a8a5034c8">
+      <Execution id="5ca14adc-325f-45d6-aa95-c12281193dcb" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="UsesWholeWordsAndRecognizesKnownTerms" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ApiTests.EmailChangeRequiresTheCurrentPasswordAndKeepsTheSameAccount" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="b25bf7d2-3953-af91-8dd0-f181d1d5fb55">
+      <Execution id="8f91c896-1268-49de-9361-49efba5ca75a" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ApiTests" name="EmailChangeRequiresTheCurrentPasswordAndKeepsTheSameAccount" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.SeparatesDeclaredIngredientsAndPossibleTraces(ingredients: &quot;соль&quot;, allergens: &quot;&quot;, traces: &quot;en:milk&quot;, direct: False, possible: True, composition: &quot;available&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="ca826546-fbf5-7187-2b8e-0adfce1cb7bf">
+      <Execution id="8f34994d-96eb-416a-9002-84ff5c2e96ed" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="SeparatesDeclaredIngredientsAndPossibleTraces" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.SeparatesDeclaredIngredientsAndPossibleTraces(ingredients: &quot;соль. Может содержать следы: орехи, молоко.&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, direct: False, possible: True, composition: &quot;available&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="c56ce5ad-252b-7fb7-6e6b-6d9e375ccbb6">
+      <Execution id="5521f888-4eef-4f2c-a0ea-4aa98ad21044" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="SeparatesDeclaredIngredientsAndPossibleTraces" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.SeparatesDeclaredIngredientsAndPossibleTraces(ingredients: &quot;соль. Содержит казеинат натрия.&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, direct: True, possible: False, composition: &quot;available&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="5402f0e9-6fad-6498-d4a9-e174436df071">
+      <Execution id="d1b283e4-97a2-4a7f-892c-8e1439679d3d" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="SeparatesDeclaredIngredientsAndPossibleTraces" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;молочная кислота, сахарин&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;сахар&quot;, expected: &quot;noMatches&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="57cc7c4f-9b6f-dc6d-d70f-37ff49f31aa5">
+      <Execution id="1ed5c18c-e556-43f2-b9e7-8d0d4f683586" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="UsesWholeWordsAndRecognizesKnownTerms" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ApiTests.CardAndRecommendationsDoNotRecordScans" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="754f8442-01a2-ca9c-f68d-7f7a11fed8b6">
+      <Execution id="66c40d29-2518-4f77-bdf0-c05898c78eee" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ApiTests" name="CardAndRecommendationsDoNotRecordScans" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.SeparatesDeclaredIngredientsAndPossibleTraces(ingredients: &quot;молоко (в составе начинки). Может содержать молоко&quot;···, allergens: &quot;&quot;, traces: &quot;&quot;, direct: True, possible: True, composition: &quot;available&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="6e3a2695-60cd-610d-ec07-dbe51095aa7d">
+      <Execution id="166fed54-971f-41c2-8c95-2aa246b1eea1" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="SeparatesDeclaredIngredientsAndPossibleTraces" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ApiTests.CachedScansMeetTheTC13ResponseTimeTarget" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="861645e9-86e9-5284-112d-481def640b9b">
+      <Execution id="0727fad2-9dc8-4696-86e3-5a09a5f9c038" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ApiTests" name="CachedScansMeetTheTC13ResponseTimeTarget" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;Мёд, соль&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;  мед &quot;, expected: &quot;matches&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="b183b849-7acf-6624-5dbe-f6ef443c98eb">
+      <Execution id="ef76e6c7-faee-48cc-b26d-bed33552c124" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="UsesWholeWordsAndRecognizesKnownTerms" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ApiTests.LoginAndScanLimitsReturn429AndResetAfterRetryWindow" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="3e3c0c9f-9e6f-29fd-2509-fc9e25abbf00">
+      <Execution id="2cba0d36-5346-4aee-947d-1b6c6a4aba39" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ApiTests" name="LoginAndScanLimitsReturn429AndResetAfterRetryWindow" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;вода&quot;, allergens: &quot;en:milk&quot;, traces: &quot;&quot;, term: &quot;Молоко&quot;, expected: &quot;matches&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="faeb8c18-6177-e56e-ed36-2765bd20d583">
+      <Execution id="81ad5f28-8806-4850-bc7f-6fc294afe6c5" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="UsesWholeWordsAndRecognizesKnownTerms" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ApiTests.CatalogDistinguishesMissingProductsTimeoutsAndIncompleteIngredients" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="ae462426-7d18-452e-b8f7-797bdd6d0e46">
+      <Execution id="c0715a1a-e401-41b3-9355-907d306723a6" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ApiTests" name="CatalogDistinguishesMissingProductsTimeoutsAndIncompleteIngredients" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.HandlesNegationAndIncompleteLabels(ingredients: &quot;не содержит сахара и пшеницы&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;сахар&quot;, expected: &quot;insufficientData&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="0e438b5b-24fe-058d-96b4-68a5737792d3">
+      <Execution id="2dfe132c-d2a1-4d38-8e35-bc3799b32b57" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="HandlesNegationAndIncompleteLabels" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.SeparatesDeclaredIngredientsAndPossibleTraces(ingredients: &quot;состав не указан&quot;, allergens: &quot;&quot;, traces: &quot;en:milk&quot;, direct: False, possible: True, composition: &quot;missing&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="50495c27-17d7-abe4-8bf4-c351aabf5f5a">
+      <Execution id="517c8859-80a8-45a2-9a48-345052e1f62f" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="SeparatesDeclaredIngredientsAndPossibleTraces" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.HandlesNegationAndIncompleteLabels(ingredients: &quot;мука, ...&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;молоко&quot;, expected: &quot;insufficientData&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="5adc4c5d-e372-6870-2410-9b9af318ff95">
+      <Execution id="cbb37f2a-63ff-4e9d-be8a-6512453dae35" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="HandlesNegationAndIncompleteLabels" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.HandlesNegationAndIncompleteLabels(ingredients: &quot;маслом арахиса, соль&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;арахис&quot;, expected: &quot;matches&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="8645002a-1fb7-10e1-2a63-f925b19f14d6">
+      <Execution id="fec920eb-1922-4a6d-aa80-d3f55321476a" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="HandlesNegationAndIncompleteLabels" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.HandlesNegationAndIncompleteLabels(ingredients: &quot;без молока, соль&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;молоко&quot;, expected: &quot;noMatches&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="43dd8ccd-3229-d4ab-2ce9-7c13dacba570">
+      <Execution id="634d63d1-29df-493a-ba81-66fd6e965a45" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="HandlesNegationAndIncompleteLabels" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.UsesWholeWordsAndRecognizesKnownTerms(ingredients: &quot;сухое цельное молоко, лактоза&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, term: &quot;Молоко&quot;, expected: &quot;matches&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="1ced6a9e-1d09-e264-3f21-4f4a12e90638">
+      <Execution id="c29741c0-7c6b-44ec-a754-846834f4ea78" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="UsesWholeWordsAndRecognizesKnownTerms" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ProductChecksTests.SeparatesDeclaredIngredientsAndPossibleTraces(ingredients: &quot;соль. Не содержит следов молока.&quot;, allergens: &quot;&quot;, traces: &quot;&quot;, direct: False, possible: False, composition: &quot;available&quot;)" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="e5330657-6c8e-06d4-8fb1-ab78d11954a6">
+      <Execution id="522d4533-34a0-4b71-add5-39ad6ceeeb46" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ProductChecksTests" name="SeparatesDeclaredIngredientsAndPossibleTraces" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ApiTests.HistoryPrunesTheOldestEntryAfterTheLimit" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="dc3a67d9-a554-66d4-5146-3430a6963968">
+      <Execution id="27a8d16c-45ac-4ebb-9326-cdd803351757" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ApiTests" name="HistoryPrunesTheOldestEntryAfterTheLimit" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ApiTests.ListsRejectDuplicatesAndProtectTheirOwner" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="a2c31891-c546-dfc4-cad5-152950a48c6d">
+      <Execution id="475e70dd-f3f2-4315-a6db-f93947d6c870" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ApiTests" name="ListsRejectDuplicatesAndProtectTheirOwner" />
+    </UnitTest>
+    <UnitTest name="Sostavok.Api.Tests.ApiTests.RegistrationLoginRefreshAndProfile" storage="/home/leshenya/документы/курсовая/sostavok_backend/tests/sostavok.api.tests/bin/debug/net10.0/sostavok.api.tests.dll" id="a194eaae-b129-326c-22ef-2eeac3083e42">
+      <Execution id="3b59ebe7-306d-4ae2-821c-8471d642ea12" />
+      <TestMethod codeBase="/home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/bin/Debug/net10.0/Sostavok.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="Sostavok.Api.Tests.ApiTests" name="RegistrationLoginRefreshAndProfile" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="3e3c0c9f-9e6f-29fd-2509-fc9e25abbf00" executionId="2cba0d36-5346-4aee-947d-1b6c6a4aba39" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5adc4c5d-e372-6870-2410-9b9af318ff95" executionId="cbb37f2a-63ff-4e9d-be8a-6512453dae35" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b183b849-7acf-6624-5dbe-f6ef443c98eb" executionId="ef76e6c7-faee-48cc-b26d-bed33552c124" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0e438b5b-24fe-058d-96b4-68a5737792d3" executionId="2dfe132c-d2a1-4d38-8e35-bc3799b32b57" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ca826546-fbf5-7187-2b8e-0adfce1cb7bf" executionId="8f34994d-96eb-416a-9002-84ff5c2e96ed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a2c31891-c546-dfc4-cad5-152950a48c6d" executionId="475e70dd-f3f2-4315-a6db-f93947d6c870" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="57cc7c4f-9b6f-dc6d-d70f-37ff49f31aa5" executionId="1ed5c18c-e556-43f2-b9e7-8d0d4f683586" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="faeb8c18-6177-e56e-ed36-2765bd20d583" executionId="81ad5f28-8806-4850-bc7f-6fc294afe6c5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="106626b5-6636-a426-87ae-d5e582bf12e2" executionId="ca76f1cb-41df-490f-a87f-8ee36b58fab9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f3365fda-8db3-57ee-98ff-7884abf8e93a" executionId="d14834f8-a7ad-431b-9f6a-675c0122646c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aff2bc94-c7e2-f10a-bade-7c5a835aef61" executionId="f85410a7-c451-4d5b-acac-33859eed8e8e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6e3a2695-60cd-610d-ec07-dbe51095aa7d" executionId="166fed54-971f-41c2-8c95-2aa246b1eea1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ae462426-7d18-452e-b8f7-797bdd6d0e46" executionId="c0715a1a-e401-41b3-9355-907d306723a6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a194eaae-b129-326c-22ef-2eeac3083e42" executionId="3b59ebe7-306d-4ae2-821c-8471d642ea12" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="43dd8ccd-3229-d4ab-2ce9-7c13dacba570" executionId="634d63d1-29df-493a-ba81-66fd6e965a45" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2a92fae8-578d-e615-e633-a506a0792191" executionId="c11163ce-70d2-4deb-9619-d7dfbbc530cd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1cac9583-f705-b012-cf02-e18a8a5034c8" executionId="5ca14adc-325f-45d6-aa95-c12281193dcb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="754f8442-01a2-ca9c-f68d-7f7a11fed8b6" executionId="66c40d29-2518-4f77-bdf0-c05898c78eee" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1f9797ac-c4b1-a2a4-80b3-66b46e059c32" executionId="436e5fa4-82d2-448c-bd7c-330d8b98d188" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1ced6a9e-1d09-e264-3f21-4f4a12e90638" executionId="c29741c0-7c6b-44ec-a754-846834f4ea78" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fede6654-d7ba-28b7-fdf2-77796c761a69" executionId="69e369c5-ef03-44ab-b9b7-a0317ccab5d7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="50495c27-17d7-abe4-8bf4-c351aabf5f5a" executionId="517c8859-80a8-45a2-9a48-345052e1f62f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="11fb4f14-1c4e-d776-7acc-e7dc62ce4102" executionId="77eab655-2e37-40b6-a6d0-e6bdce1850d5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="861645e9-86e9-5284-112d-481def640b9b" executionId="0727fad2-9dc8-4696-86e3-5a09a5f9c038" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c56ce5ad-252b-7fb7-6e6b-6d9e375ccbb6" executionId="5521f888-4eef-4f2c-a0ea-4aa98ad21044" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d36ea8df-1182-ecc3-f2e3-4a97aaa69480" executionId="e6062227-2eae-4680-a5c1-d85c43583bc5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e5330657-6c8e-06d4-8fb1-ab78d11954a6" executionId="522d4533-34a0-4b71-add5-39ad6ceeeb46" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1b329b73-9738-c5b7-3963-38c5c0806c57" executionId="bdc5e4b4-b8e8-4e4c-ac59-da62fc2ba15f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e7a08649-d568-8a56-9bea-de9be136778b" executionId="7ca0d96c-462f-4409-a721-f61c0fd94155" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dc3a67d9-a554-66d4-5146-3430a6963968" executionId="27a8d16c-45ac-4ebb-9326-cdd803351757" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="653d2ddc-25f6-a957-8f68-e077d38e4eab" executionId="9d9c96ea-1505-449c-8f65-b2fc88c8ae1a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5402f0e9-6fad-6498-d4a9-e174436df071" executionId="d1b283e4-97a2-4a7f-892c-8e1439679d3d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="111ed6d8-56e9-d9a7-ad9c-eb95bdd99273" executionId="ee3fbe9e-425e-4bd1-abaa-a6237400875e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b25bf7d2-3953-af91-8dd0-f181d1d5fb55" executionId="8f91c896-1268-49de-9361-49efba5ca75a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c212ab46-2f8d-062d-714d-03ff61cbb6e8" executionId="acf372ec-403f-4cf4-8adf-879f272f7fa5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8645002a-1fb7-10e1-2a63-f925b19f14d6" executionId="fec920eb-1922-4a6d-aa80-d3f55321476a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="58dcd840-cde3-54d8-d126-94a94b997465" executionId="402bf68e-9384-4e85-bd95-4743cdc51996" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="37" executed="37" passed="37" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.15)
+[xUnit.net 00:00:00.06]   Discovering: Sostavok.Api.Tests
+[xUnit.net 00:00:00.11]   Discovered:  Sostavok.Api.Tests
+[xUnit.net 00:00:00.14]   Starting:    Sostavok.Api.Tests
+fail: Microsoft.EntityFrameworkCore.Database.Command[20102]
+      Failed executing DbCommand (7ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT "MigrationId", "ProductVersion"
+      FROM "__EFMigrationsHistory"
+      ORDER BY "MigrationId";
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261127192818_InitialCreate'.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261208210000_AddAcceptanceRequirements'.
+info: Microsoft.EntityFrameworkCore.Migrations[20402]
+      Applying migration '20261209210000_AddRequestRateLimits'.
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Testing
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: /home/leshenya/Документы/курсовая/sostavok_backend/src/Sostavok.Api
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[100]
+      Start processing HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678905?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[100]
+      Sending HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678905?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[101]
+      Received HTTP response headers after 1.6924ms - 200
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[101]
+      End processing HTTP request after 8.2298ms - 200
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[100]
+      Start processing HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678906?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[100]
+      Sending HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678906?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[101]
+      Received HTTP response headers after 0.189ms - 200
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[101]
+      End processing HTTP request after 0.2796ms - 200
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[100]
+      Start processing HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678908?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[100]
+      Sending HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678908?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[101]
+      Received HTTP response headers after 0.2595ms - 200
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[101]
+      End processing HTTP request after 0.3476ms - 200
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[100]
+      Start processing HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678901?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[100]
+      Sending HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678901?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[101]
+      Received HTTP response headers after 0.0084ms - 404
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[101]
+      End processing HTTP request after 0.0546ms - 404
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[100]
+      Start processing HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678907?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[100]
+      Sending HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678907?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[101]
+      Received HTTP response headers after 0.0047ms - 429
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[101]
+      End processing HTTP request after 0.0314ms - 429
+warn: Sostavok.Api.Services.CatalogService[0]
+      Open Food Facts lookup failed.
+      System.Net.Http.HttpRequestException: Response status code does not indicate success: 429 (Too Many Requests).
+         at System.Net.Http.HttpResponseMessage.EnsureSuccessStatusCode()
+         at Sostavok.Api.Services.CatalogService.Fetch(String barcode, CancellationToken cancellationToken) in /home/leshenya/Документы/курсовая/sostavok_backend/src/Sostavok.Api/Services/CatalogService.cs:line 111
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[100]
+      Start processing HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678907?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[100]
+      Sending HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678907?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[101]
+      Received HTTP response headers after 0.4477ms - 429
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[101]
+      End processing HTTP request after 0.5573ms - 429
+warn: Sostavok.Api.Services.CatalogService[0]
+      Open Food Facts lookup failed.
+      System.Net.Http.HttpRequestException: Response status code does not indicate success: 429 (Too Many Requests).
+         at System.Net.Http.HttpResponseMessage.EnsureSuccessStatusCode()
+         at Sostavok.Api.Services.CatalogService.Fetch(String barcode, CancellationToken cancellationToken) in /home/leshenya/Документы/курсовая/sostavok_backend/src/Sostavok.Api/Services/CatalogService.cs:line 111
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[100]
+      Start processing HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678907?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[100]
+      Sending HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678907?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[101]
+      Received HTTP response headers after 0.0803ms - 429
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[101]
+      End processing HTTP request after 0.3831ms - 429
+warn: Sostavok.Api.Services.CatalogService[0]
+      Open Food Facts lookup failed.
+      System.Net.Http.HttpRequestException: Response status code does not indicate success: 429 (Too Many Requests).
+         at System.Net.Http.HttpResponseMessage.EnsureSuccessStatusCode()
+         at Sostavok.Api.Services.CatalogService.Fetch(String barcode, CancellationToken cancellationToken) in /home/leshenya/Документы/курсовая/sostavok_backend/src/Sostavok.Api/Services/CatalogService.cs:line 111
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[100]
+      Start processing HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678907?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[100]
+      Sending HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678907?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[101]
+      Received HTTP response headers after 0.0285ms - 429
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[101]
+      End processing HTTP request after 0.1854ms - 429
+warn: Sostavok.Api.Services.CatalogService[0]
+      Open Food Facts lookup failed.
+      System.Net.Http.HttpRequestException: Response status code does not indicate success: 429 (Too Many Requests).
+         at System.Net.Http.HttpResponseMessage.EnsureSuccessStatusCode()
+         at Sostavok.Api.Services.CatalogService.Fetch(String barcode, CancellationToken cancellationToken) in /home/leshenya/Документы/курсовая/sostavok_backend/src/Sostavok.Api/Services/CatalogService.cs:line 111
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[100]
+      Start processing HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678909?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[100]
+      Sending HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678909?*
+warn: Sostavok.Api.Services.CatalogService[0]
+      Open Food Facts lookup failed.
+      System.Threading.Tasks.TaskCanceledException: Upstream timeout
+         at Sostavok.Api.Tests.ApiFixture.CatalogStub.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/ApiFixture.cs:line 86
+         at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.&lt;SendCoreAsync&gt;g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+         at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.&lt;SendCoreAsync&gt;g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+         at System.Net.Http.HttpClient.&lt;SendAsync&gt;g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+         at Sostavok.Api.Services.CatalogService.Fetch(String barcode, CancellationToken cancellationToken) in /home/leshenya/Документы/курсовая/sostavok_backend/src/Sostavok.Api/Services/CatalogService.cs:line 104
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[100]
+      Start processing HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678909?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[100]
+      Sending HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678909?*
+warn: Sostavok.Api.Services.CatalogService[0]
+      Open Food Facts lookup failed.
+      System.Threading.Tasks.TaskCanceledException: Upstream timeout
+         at Sostavok.Api.Tests.ApiFixture.CatalogStub.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/ApiFixture.cs:line 86
+         at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.&lt;SendCoreAsync&gt;g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+         at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.&lt;SendCoreAsync&gt;g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+         at System.Net.Http.HttpClient.&lt;SendAsync&gt;g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+         at Sostavok.Api.Services.CatalogService.Fetch(String barcode, CancellationToken cancellationToken) in /home/leshenya/Документы/курсовая/sostavok_backend/src/Sostavok.Api/Services/CatalogService.cs:line 104
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[100]
+      Start processing HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678909?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[100]
+      Sending HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678909?*
+warn: Sostavok.Api.Services.CatalogService[0]
+      Open Food Facts lookup failed.
+      System.Threading.Tasks.TaskCanceledException: Upstream timeout
+         at Sostavok.Api.Tests.ApiFixture.CatalogStub.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/ApiFixture.cs:line 86
+         at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.&lt;SendCoreAsync&gt;g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+         at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.&lt;SendCoreAsync&gt;g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+         at System.Net.Http.HttpClient.&lt;SendAsync&gt;g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+         at Sostavok.Api.Services.CatalogService.Fetch(String barcode, CancellationToken cancellationToken) in /home/leshenya/Документы/курсовая/sostavok_backend/src/Sostavok.Api/Services/CatalogService.cs:line 104
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[100]
+      Start processing HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678909?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[100]
+      Sending HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678909?*
+warn: Sostavok.Api.Services.CatalogService[0]
+      Open Food Facts lookup failed.
+      System.Threading.Tasks.TaskCanceledException: Upstream timeout
+         at Sostavok.Api.Tests.ApiFixture.CatalogStub.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/ApiFixture.cs:line 86
+         at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.&lt;SendCoreAsync&gt;g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+         at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.&lt;SendCoreAsync&gt;g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+         at System.Net.Http.HttpClient.&lt;SendAsync&gt;g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+         at Sostavok.Api.Services.CatalogService.Fetch(String barcode, CancellationToken cancellationToken) in /home/leshenya/Документы/курсовая/sostavok_backend/src/Sostavok.Api/Services/CatalogService.cs:line 104
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[100]
+      Start processing HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678911?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[100]
+      Sending HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678911?*
+warn: Sostavok.Api.Services.CatalogService[0]
+      Open Food Facts lookup failed.
+      System.Threading.Tasks.TaskCanceledException: Upstream timeout
+         at Sostavok.Api.Tests.ApiFixture.CatalogStub.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/ApiFixture.cs:line 87
+         at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.&lt;SendCoreAsync&gt;g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+         at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.&lt;SendCoreAsync&gt;g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+         at System.Net.Http.HttpClient.&lt;SendAsync&gt;g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+         at Sostavok.Api.Services.CatalogService.Fetch(String barcode, CancellationToken cancellationToken) in /home/leshenya/Документы/курсовая/sostavok_backend/src/Sostavok.Api/Services/CatalogService.cs:line 104
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[100]
+      Start processing HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678911?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[100]
+      Sending HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678911?*
+warn: Sostavok.Api.Services.CatalogService[0]
+      Open Food Facts lookup failed.
+      System.Threading.Tasks.TaskCanceledException: Upstream timeout
+         at Sostavok.Api.Tests.ApiFixture.CatalogStub.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/ApiFixture.cs:line 87
+         at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.&lt;SendCoreAsync&gt;g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+         at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.&lt;SendCoreAsync&gt;g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+         at System.Net.Http.HttpClient.&lt;SendAsync&gt;g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+         at Sostavok.Api.Services.CatalogService.Fetch(String barcode, CancellationToken cancellationToken) in /home/leshenya/Документы/курсовая/sostavok_backend/src/Sostavok.Api/Services/CatalogService.cs:line 104
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[100]
+      Start processing HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678911?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[100]
+      Sending HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678911?*
+warn: Sostavok.Api.Services.CatalogService[0]
+      Open Food Facts lookup failed.
+      System.Threading.Tasks.TaskCanceledException: Upstream timeout
+         at Sostavok.Api.Tests.ApiFixture.CatalogStub.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/ApiFixture.cs:line 87
+         at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.&lt;SendCoreAsync&gt;g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+         at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.&lt;SendCoreAsync&gt;g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+         at System.Net.Http.HttpClient.&lt;SendAsync&gt;g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+         at Sostavok.Api.Services.CatalogService.Fetch(String barcode, CancellationToken cancellationToken) in /home/leshenya/Документы/курсовая/sostavok_backend/src/Sostavok.Api/Services/CatalogService.cs:line 104
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[100]
+      Start processing HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678911?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[100]
+      Sending HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678911?*
+warn: Sostavok.Api.Services.CatalogService[0]
+      Open Food Facts lookup failed.
+      System.Threading.Tasks.TaskCanceledException: Upstream timeout
+         at Sostavok.Api.Tests.ApiFixture.CatalogStub.SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) in /home/leshenya/Документы/курсовая/sostavok_backend/tests/Sostavok.Api.Tests/ApiFixture.cs:line 87
+         at Microsoft.Extensions.Http.Logging.LoggingHttpMessageHandler.&lt;SendCoreAsync&gt;g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+         at Microsoft.Extensions.Http.Logging.LoggingScopeHttpMessageHandler.&lt;SendCoreAsync&gt;g__Core|4_0(HttpRequestMessage request, Boolean useAsync, CancellationToken cancellationToken)
+         at System.Net.Http.HttpClient.&lt;SendAsync&gt;g__Core|83_0(HttpRequestMessage request, HttpCompletionOption completionOption, CancellationTokenSource cts, Boolean disposeCts, CancellationTokenSource pendingRequestsCts, CancellationToken originalCancellationToken)
+         at Sostavok.Api.Services.CatalogService.Fetch(String barcode, CancellationToken cancellationToken) in /home/leshenya/Документы/курсовая/sostavok_backend/src/Sostavok.Api/Services/CatalogService.cs:line 104
+fail: Microsoft.EntityFrameworkCore.Database.Command[20102]
+      Failed executing DbCommand (1ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?', @p2='?', @p3='?' (DbType = Guid)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Lists" ("Id", "Name", "NormalizedName", "UserId")
+      VALUES (@p0, @p1, @p2, @p3);
+fail: Microsoft.EntityFrameworkCore.Update[10000]
+      An exception occurred in the database while saving changes for context type 'Sostavok.Api.Data.AppDbContext'.
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---&gt; Npgsql.PostgresException (0x80004005): 23505: duplicate key value violates unique constraint "IX_Lists_UserId_NormalizedName"
+      DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+         at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+        Exception data:
+          Severity: ERROR
+          SqlState: 23505
+          MessageText: duplicate key value violates unique constraint "IX_Lists_UserId_NormalizedName"
+          Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+          SchemaName: sostavok_test_62b4551644444523ab9ca9d14f288b34
+          TableName: Lists
+          ConstraintName: IX_Lists_UserId_NormalizedName
+          File: nbtinsert.c
+          Line: 666
+          Routine: _bt_check_unique
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---&gt; Npgsql.PostgresException (0x80004005): 23505: duplicate key value violates unique constraint "IX_Lists_UserId_NormalizedName"
+      DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+         at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+        Exception data:
+          Severity: ERROR
+          SqlState: 23505
+          MessageText: duplicate key value violates unique constraint "IX_Lists_UserId_NormalizedName"
+          Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+          SchemaName: sostavok_test_62b4551644444523ab9ca9d14f288b34
+          TableName: Lists
+          ConstraintName: IX_Lists_UserId_NormalizedName
+          File: nbtinsert.c
+          Line: 666
+          Routine: _bt_check_unique
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+fail: Microsoft.EntityFrameworkCore.Database.Command[20102]
+      Failed executing DbCommand (1ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Guid), @p2='?', @p3='?'], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "ListItems" ("Id", "ListId", "Name", "NormalizedName")
+      VALUES (@p0, @p1, @p2, @p3);
+fail: Microsoft.EntityFrameworkCore.Update[10000]
+      An exception occurred in the database while saving changes for context type 'Sostavok.Api.Data.AppDbContext'.
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---&gt; Npgsql.PostgresException (0x80004005): 23505: duplicate key value violates unique constraint "IX_ListItems_ListId_NormalizedName"
+      DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+         at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+        Exception data:
+          Severity: ERROR
+          SqlState: 23505
+          MessageText: duplicate key value violates unique constraint "IX_ListItems_ListId_NormalizedName"
+          Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+          SchemaName: sostavok_test_62b4551644444523ab9ca9d14f288b34
+          TableName: ListItems
+          ConstraintName: IX_ListItems_ListId_NormalizedName
+          File: nbtinsert.c
+          Line: 666
+          Routine: _bt_check_unique
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---&gt; Npgsql.PostgresException (0x80004005): 23505: duplicate key value violates unique constraint "IX_ListItems_ListId_NormalizedName"
+      DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+         at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+        Exception data:
+          Severity: ERROR
+          SqlState: 23505
+          MessageText: duplicate key value violates unique constraint "IX_ListItems_ListId_NormalizedName"
+          Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+          SchemaName: sostavok_test_62b4551644444523ab9ca9d14f288b34
+          TableName: ListItems
+          ConstraintName: IX_ListItems_ListId_NormalizedName
+          File: nbtinsert.c
+          Line: 666
+          Routine: _bt_check_unique
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+fail: Microsoft.EntityFrameworkCore.Database.Command[20102]
+      Failed executing DbCommand (1ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Guid), @p2='?', @p3='?'], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "ListItems" ("Id", "ListId", "Name", "NormalizedName")
+      VALUES (@p0, @p1, @p2, @p3);
+fail: Microsoft.EntityFrameworkCore.Update[10000]
+      An exception occurred in the database while saving changes for context type 'Sostavok.Api.Data.AppDbContext'.
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---&gt; Npgsql.PostgresException (0x80004005): 23505: duplicate key value violates unique constraint "IX_ListItems_ListId_NormalizedName"
+      DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+         at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+        Exception data:
+          Severity: ERROR
+          SqlState: 23505
+          MessageText: duplicate key value violates unique constraint "IX_ListItems_ListId_NormalizedName"
+          Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+          SchemaName: sostavok_test_62b4551644444523ab9ca9d14f288b34
+          TableName: ListItems
+          ConstraintName: IX_ListItems_ListId_NormalizedName
+          File: nbtinsert.c
+          Line: 666
+          Routine: _bt_check_unique
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---&gt; Npgsql.PostgresException (0x80004005): 23505: duplicate key value violates unique constraint "IX_ListItems_ListId_NormalizedName"
+      DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+         at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+        Exception data:
+          Severity: ERROR
+          SqlState: 23505
+          MessageText: duplicate key value violates unique constraint "IX_ListItems_ListId_NormalizedName"
+          Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+          SchemaName: sostavok_test_62b4551644444523ab9ca9d14f288b34
+          TableName: ListItems
+          ConstraintName: IX_ListItems_ListId_NormalizedName
+          File: nbtinsert.c
+          Line: 666
+          Routine: _bt_check_unique
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+fail: Microsoft.EntityFrameworkCore.Database.Command[20102]
+      Failed executing DbCommand (1ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = Guid), @p2='?', @p3='?'], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "ListItems" ("Id", "ListId", "Name", "NormalizedName")
+      VALUES (@p0, @p1, @p2, @p3);
+fail: Microsoft.EntityFrameworkCore.Update[10000]
+      An exception occurred in the database while saving changes for context type 'Sostavok.Api.Data.AppDbContext'.
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---&gt; Npgsql.PostgresException (0x80004005): 23505: duplicate key value violates unique constraint "IX_ListItems_ListId_NormalizedName"
+      DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+         at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+        Exception data:
+          Severity: ERROR
+          SqlState: 23505
+          MessageText: duplicate key value violates unique constraint "IX_ListItems_ListId_NormalizedName"
+          Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+          SchemaName: sostavok_test_62b4551644444523ab9ca9d14f288b34
+          TableName: ListItems
+          ConstraintName: IX_ListItems_ListId_NormalizedName
+          File: nbtinsert.c
+          Line: 666
+          Routine: _bt_check_unique
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---&gt; Npgsql.PostgresException (0x80004005): 23505: duplicate key value violates unique constraint "IX_ListItems_ListId_NormalizedName"
+      DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+         at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+        Exception data:
+          Severity: ERROR
+          SqlState: 23505
+          MessageText: duplicate key value violates unique constraint "IX_ListItems_ListId_NormalizedName"
+          Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+          SchemaName: sostavok_test_62b4551644444523ab9ca9d14f288b34
+          TableName: ListItems
+          ConstraintName: IX_ListItems_ListId_NormalizedName
+          File: nbtinsert.c
+          Line: 666
+          Routine: _bt_check_unique
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[100]
+      Start processing HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678910?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[100]
+      Start processing HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678910?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[100]
+      Start processing HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678910?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[100]
+      Sending HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678910?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[100]
+      Sending HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678910?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[100]
+      Sending HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678910?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[100]
+      Start processing HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678910?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[100]
+      Sending HTTP request GET https://world.openfoodfacts.org/api/v3/product/00012345678910?*
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[101]
+      Received HTTP response headers after 0.3153ms - 200
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[101]
+      Received HTTP response headers after 0.3261ms - 200
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[101]
+      Received HTTP response headers after 0.3184ms - 200
+info: System.Net.Http.HttpClient.OpenFoodFacts.ClientHandler[101]
+      Received HTTP response headers after 0.1939ms - 200
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[101]
+      End processing HTTP request after 0.2299ms - 200
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[101]
+      End processing HTTP request after 0.4071ms - 200
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[101]
+      End processing HTTP request after 0.4049ms - 200
+info: System.Net.Http.HttpClient.OpenFoodFacts.LogicalHandler[101]
+      End processing HTTP request after 0.4136ms - 200
+fail: Microsoft.EntityFrameworkCore.Database.Command[20102]
+      Failed executing DbCommand (1ms) [Parameters=[@p0='?', @p1='?', @p2='?', @p3='?' (DbType = Decimal), @p4='?', @p5='?', @p6='?' (DbType = Decimal), @p7='?', @p8='?', @p9='?' (DbType = Decimal), @p10='?', @p11='?' (DbType = Decimal), @p12='?', @p13='?', @p14='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Products" ("Barcode", "Allergens", "Brand", "Carbs", "Category", "Emoji", "Fat", "Image", "Ingredients", "Kcal", "Name", "Proteins", "Source", "Traces", "UpdatedAt")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14);
+fail: Microsoft.EntityFrameworkCore.Database.Command[20102]
+      Failed executing DbCommand (1ms) [Parameters=[@p0='?', @p1='?', @p2='?', @p3='?' (DbType = Decimal), @p4='?', @p5='?', @p6='?' (DbType = Decimal), @p7='?', @p8='?', @p9='?' (DbType = Decimal), @p10='?', @p11='?' (DbType = Decimal), @p12='?', @p13='?', @p14='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Products" ("Barcode", "Allergens", "Brand", "Carbs", "Category", "Emoji", "Fat", "Image", "Ingredients", "Kcal", "Name", "Proteins", "Source", "Traces", "UpdatedAt")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14);
+fail: Microsoft.EntityFrameworkCore.Database.Command[20102]
+      Failed executing DbCommand (1ms) [Parameters=[@p0='?', @p1='?', @p2='?', @p3='?' (DbType = Decimal), @p4='?', @p5='?', @p6='?' (DbType = Decimal), @p7='?', @p8='?', @p9='?' (DbType = Decimal), @p10='?', @p11='?' (DbType = Decimal), @p12='?', @p13='?', @p14='?' (DbType = DateTime)], CommandType='Text', CommandTimeout='30']
+      INSERT INTO "Products" ("Barcode", "Allergens", "Brand", "Carbs", "Category", "Emoji", "Fat", "Image", "Ingredients", "Kcal", "Name", "Proteins", "Source", "Traces", "UpdatedAt")
+      VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14);
+fail: Microsoft.EntityFrameworkCore.Update[10000]
+      An exception occurred in the database while saving changes for context type 'Sostavok.Api.Data.AppDbContext'.
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---&gt; Npgsql.PostgresException (0x80004005): 23505: duplicate key value violates unique constraint "PK_Products"
+      DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+         at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+        Exception data:
+          Severity: ERROR
+          SqlState: 23505
+          MessageText: duplicate key value violates unique constraint "PK_Products"
+          Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+          SchemaName: sostavok_test_62b4551644444523ab9ca9d14f288b34
+          TableName: Products
+          ConstraintName: PK_Products
+          File: nbtinsert.c
+          Line: 666
+          Routine: _bt_check_unique
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---&gt; Npgsql.PostgresException (0x80004005): 23505: duplicate key value violates unique constraint "PK_Products"
+      DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+         at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+        Exception data:
+          Severity: ERROR
+          SqlState: 23505
+          MessageText: duplicate key value violates unique constraint "PK_Products"
+          Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+          SchemaName: sostavok_test_62b4551644444523ab9ca9d14f288b34
+          TableName: Products
+          ConstraintName: PK_Products
+          File: nbtinsert.c
+          Line: 666
+          Routine: _bt_check_unique
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+fail: Microsoft.EntityFrameworkCore.Update[10000]
+      An exception occurred in the database while saving changes for context type 'Sostavok.Api.Data.AppDbContext'.
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---&gt; Npgsql.PostgresException (0x80004005): 23505: duplicate key value violates unique constraint "PK_Products"
+      DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+         at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+        Exception data:
+          Severity: ERROR
+          SqlState: 23505
+          MessageText: duplicate key value violates unique constraint "PK_Products"
+          Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+          SchemaName: sostavok_test_62b4551644444523ab9ca9d14f288b34
+          TableName: Products
+          ConstraintName: PK_Products
+          File: nbtinsert.c
+          Line: 666
+          Routine: _bt_check_unique
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---&gt; Npgsql.PostgresException (0x80004005): 23505: duplicate key value violates unique constraint "PK_Products"
+      DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+         at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+        Exception data:
+          Severity: ERROR
+          SqlState: 23505
+          MessageText: duplicate key value violates unique constraint "PK_Products"
+          Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+          SchemaName: sostavok_test_62b4551644444523ab9ca9d14f288b34
+          TableName: Products
+          ConstraintName: PK_Products
+          File: nbtinsert.c
+          Line: 666
+          Routine: _bt_check_unique
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+fail: Microsoft.EntityFrameworkCore.Update[10000]
+      An exception occurred in the database while saving changes for context type 'Sostavok.Api.Data.AppDbContext'.
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---&gt; Npgsql.PostgresException (0x80004005): 23505: duplicate key value violates unique constraint "PK_Products"
+      DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+         at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+        Exception data:
+          Severity: ERROR
+          SqlState: 23505
+          MessageText: duplicate key value violates unique constraint "PK_Products"
+          Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+          SchemaName: sostavok_test_62b4551644444523ab9ca9d14f288b34
+          TableName: Products
+          ConstraintName: PK_Products
+          File: nbtinsert.c
+          Line: 666
+          Routine: _bt_check_unique
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+      Microsoft.EntityFrameworkCore.DbUpdateException: An error occurred while saving the entity changes. See the inner exception for details.
+       ---&gt; Npgsql.PostgresException (0x80004005): 23505: duplicate key value violates unique constraint "PK_Products"
+      DETAIL: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+         at Npgsql.Internal.NpgsqlConnector.ReadMessageLong(Boolean async, DataRowLoadingMode dataRowLoadingMode, Boolean readingNotifications, Boolean isReadingPrependedMessage)
+         at System.Runtime.CompilerServices.PoolingAsyncValueTaskMethodBuilder`1.StateMachineBox`1.System.Threading.Tasks.Sources.IValueTaskSource&lt;TResult&gt;.GetResult(Int16 token)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlDataReader.NextResult(Boolean async, Boolean isConsuming, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteReader(Boolean async, CommandBehavior behavior, CancellationToken cancellationToken)
+         at Npgsql.NpgsqlCommand.ExecuteDbDataReaderAsync(CommandBehavior behavior, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+        Exception data:
+          Severity: ERROR
+          SqlState: 23505
+          MessageText: duplicate key value violates unique constraint "PK_Products"
+          Detail: Detail redacted as it may contain sensitive data. Specify 'Include Error Detail' in the connection string to include this information.
+          SchemaName: sostavok_test_62b4551644444523ab9ca9d14f288b34
+          TableName: Products
+          ConstraintName: PK_Products
+          File: nbtinsert.c
+          Line: 666
+          Routine: _bt_check_unique
+         --- End of inner exception stack trace ---
+         at Microsoft.EntityFrameworkCore.Update.ReaderModificationCommandBatch.ExecuteAsync(IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Update.Internal.BatchExecutor.ExecuteAsync(IEnumerable`1 commandBatches, IRelationalConnection connection, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.Storage.RelationalDatabase.SaveChangesAsync(IList`1 entries, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(IList`1 entriesToSave, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.ChangeTracking.Internal.StateManager.SaveChangesAsync(StateManager stateManager, Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+         at Npgsql.EntityFrameworkCore.PostgreSQL.Storage.Internal.NpgsqlExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+         at Microsoft.EntityFrameworkCore.DbContext.SaveChangesAsync(Boolean acceptAllChangesOnSuccess, CancellationToken cancellationToken)
+info: Microsoft.Hosting.Lifetime[0]
+      Application is shutting down...
+[xUnit.net 00:00:06.96]   Finished:    Sostavok.Api.Tests
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
