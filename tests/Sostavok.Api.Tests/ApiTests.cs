@@ -174,6 +174,84 @@ public sealed class ApiTests(ApiFixture fixture, ITestOutputHelper output) : ICl
     }
 
     [Fact]
+    public async Task AccountDeletionRequiresPasswordAndRemovesOnlyTheOwnersData()
+    {
+        using var owner = fixture.CreateTestClient();
+        using var secondSession = fixture.CreateTestClient();
+        using var other = await NewUser();
+        var email = NewEmail();
+        Assert.Equal(HttpStatusCode.Unauthorized, (await DeleteAccount(owner, Password)).StatusCode);
+        var account = await Register(owner, email);
+        var userId = account.GetProperty("id").GetGuid();
+        Authorize(owner, account);
+        var secondToken = await Login(secondSession, email);
+        Authorize(secondSession, secondToken);
+        var listPath = await CreateList(owner, "Мой список", "Молоко");
+        var listId = Guid.Parse(listPath.Split('/')[^1]);
+        var otherList = await CreateList(other, "Другой список", "Молоко");
+        await Scan(owner, Milk);
+        await Scan(other, Milk);
+
+        Assert.Equal(HttpStatusCode.BadRequest, (await DeleteAccount(owner, "wrong")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await owner.GetAsync(listPath)).StatusCode);
+
+        using var deleted = await DeleteAccount(owner, Password);
+        Assert.Equal(HttpStatusCode.NoContent, deleted.StatusCode);
+        var cookies = deleted.Headers.GetValues("Set-Cookie").ToArray();
+        Assert.Contains(cookies, value => value.StartsWith("access_token=;"));
+        Assert.Contains(cookies, value => value.StartsWith("refresh_token=;") && value.Contains("path=/api/v1/auth"));
+        Assert.Contains(cookies, value => value.StartsWith("refresh_token=;") && value.Contains("path=/api/auth"));
+        Assert.Equal(HttpStatusCode.Unauthorized, (await owner.GetAsync("/api/v1/me")).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await secondSession.GetAsync("/api/v1/me")).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await secondSession.PostAsJsonAsync("/api/v1/auth/refresh",
+            new { refreshToken = secondToken.GetProperty("refreshToken").GetString() })).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await owner.PostAsJsonAsync("/api/v1/auth/login",
+            new { email, password = Password })).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await other.GetAsync(otherList)).StatusCode);
+        Assert.Equal(1, (await Read(await other.GetAsync("/api/v1/history"))).GetArrayLength());
+
+        await using var scope = fixture.Services.CreateAsyncScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        Assert.False(await db.Users.AnyAsync(user => user.Id == userId));
+        Assert.False(await db.RefreshTokens.AnyAsync(token => token.UserId == userId));
+        Assert.False(await db.Lists.AnyAsync(list => list.UserId == userId));
+        Assert.False(await db.ListItems.AnyAsync(item => item.ListId == listId));
+        Assert.False(await db.History.AnyAsync(entry => entry.UserId == userId));
+        Assert.True(await db.Products.AnyAsync(product => product.Barcode == Milk));
+
+        var replacement = await Register(owner, email);
+        Assert.NotEqual(userId, replacement.GetProperty("id").GetGuid());
+    }
+
+    [Fact]
+    public async Task ConcurrentAccountDeletionAndRefreshCannotLeaveAnActiveSession()
+    {
+        using var owner = fixture.CreateTestClient();
+        using var secondSession = fixture.CreateTestClient();
+        var account = await Register(owner, NewEmail());
+        var userId = account.GetProperty("id").GetGuid();
+        var refreshToken = account.GetProperty("refreshToken").GetString();
+        Authorize(owner, account);
+
+        var results = await Task.WhenAll(DeleteAccount(owner, Password),
+            secondSession.PostAsJsonAsync("/api/v1/auth/refresh", new { refreshToken }));
+        using var deleted = results[0];
+        using var refreshed = results[1];
+        Assert.Equal(HttpStatusCode.NoContent, deleted.StatusCode);
+        Assert.Contains(refreshed.StatusCode, new[] { HttpStatusCode.OK, HttpStatusCode.Unauthorized });
+        if (refreshed.StatusCode == HttpStatusCode.OK)
+        {
+            var token = await Read(refreshed);
+            Authorize(secondSession, token);
+            Assert.Equal(HttpStatusCode.Unauthorized, (await secondSession.GetAsync("/api/v1/me")).StatusCode);
+        }
+
+        await using var scope = fixture.Services.CreateAsyncScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        Assert.False(await db.RefreshTokens.AnyAsync(token => token.UserId == userId));
+    }
+
+    [Fact]
     public async Task LoginAndScanLimitsReturn429AndResetAfterRetryWindow()
     {
         using var client = fixture.CreateTestClient();
@@ -373,6 +451,15 @@ public sealed class ApiTests(ApiFixture fixture, ITestOutputHelper output) : ICl
     }
 
     private static string NewEmail() => $"{Guid.NewGuid():N}@example.test";
+
+    private static async Task<HttpResponseMessage> DeleteAccount(HttpClient client, string password)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Delete, "/api/v1/me")
+        {
+            Content = JsonContent.Create(new { currentPassword = password })
+        };
+        return await client.SendAsync(request);
+    }
 
     private static async Task<JsonElement> Register(HttpClient client, string email) =>
         await Read(await client.PostAsJsonAsync("/api/v1/auth/register",

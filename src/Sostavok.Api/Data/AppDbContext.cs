@@ -29,6 +29,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options)
             token.Property(x => x.TokenHash).HasMaxLength(64);
             token.HasIndex(x => x.FamilyId);
             token.HasIndex(x => x.UserId);
+            token.HasOne<AppUser>().WithMany().HasForeignKey(x => x.UserId);
         });
         model.Entity<RateLimitEntry>(limit =>
         {

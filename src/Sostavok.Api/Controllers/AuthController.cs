@@ -116,18 +116,7 @@ public sealed class AuthController(
             .ExecuteUpdateAsync(setters => setters.SetProperty(token => token.RevokedAt, now), cancellationToken);
         await transaction.CommitAsync(cancellationToken);
 
-        Response.Cookies.Delete("access_token", new CookieOptions
-        {
-            HttpOnly = true, Secure = true, SameSite = SameSiteMode.Lax, Path = "/"
-        });
-        Response.Cookies.Delete("refresh_token", new CookieOptions
-        {
-            HttpOnly = true, Secure = true, SameSite = SameSiteMode.Lax, Path = AuthPath
-        });
-        Response.Cookies.Delete("refresh_token", new CookieOptions
-        {
-            HttpOnly = true, Secure = true, SameSite = SameSiteMode.Lax, Path = LegacyAuthPath
-        });
+        ClearSessionCookies(Response);
         return NoContent();
     }
 
@@ -143,6 +132,14 @@ public sealed class AuthController(
 
         var tokenHash = Hash(token);
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        // Lock the account before the token, in the same order as cascading account deletion.
+        await db.Database.ExecuteSqlInterpolatedAsync($"""
+            SELECT account."Id"
+            FROM "AspNetUsers" account
+            JOIN "RefreshTokens" token ON token."UserId" = account."Id"
+            WHERE token."TokenHash" = {tokenHash}
+            FOR KEY SHARE OF account
+            """, cancellationToken);
         await db.Database.ExecuteSqlInterpolatedAsync(
             $"SELECT \"TokenHash\" FROM \"RefreshTokens\" WHERE \"TokenHash\" = {tokenHash} FOR UPDATE",
             cancellationToken);
@@ -211,7 +208,14 @@ public sealed class AuthController(
             UserId = user.Id,
             ExpiresAt = DateTimeOffset.UtcNow.Add(refreshLifetime)
         });
-        await db.SaveChangesAsync(cancellationToken);
+        try
+        {
+            await db.SaveChangesAsync(cancellationToken);
+        }
+        catch (DbUpdateException error) when (AppDbContext.IsForeignKeyViolation(error))
+        {
+            return Problem(statusCode: 401, title: "Account is no longer available");
+        }
 
         Response.Cookies.Append("access_token", accessToken, new CookieOptions
         {
@@ -252,4 +256,20 @@ public sealed class AuthController(
     }
 
     private static string Hash(string token) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
+
+    internal static void ClearSessionCookies(HttpResponse response)
+    {
+        response.Cookies.Delete("access_token", new CookieOptions
+        {
+            HttpOnly = true, Secure = true, SameSite = SameSiteMode.Lax, Path = "/"
+        });
+        response.Cookies.Delete("refresh_token", new CookieOptions
+        {
+            HttpOnly = true, Secure = true, SameSite = SameSiteMode.Lax, Path = AuthPath
+        });
+        response.Cookies.Delete("refresh_token", new CookieOptions
+        {
+            HttpOnly = true, Secure = true, SameSite = SameSiteMode.Lax, Path = LegacyAuthPath
+        });
+    }
 }

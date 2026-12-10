@@ -622,6 +622,15 @@ namespace Sostavok.Api.Data.Migrations
                     b.Navigation("Product");
                 });
 
+            modelBuilder.Entity("Sostavok.Api.Data.RefreshTokenRecord", b =>
+                {
+                    b.HasOne("Sostavok.Api.Data.AppUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Sostavok.Api.Data.IngredientList", b =>
                 {
                     b.HasOne("Sostavok.Api.Data.AppUser", null)

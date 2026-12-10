@@ -67,6 +67,35 @@ public sealed class ProfileController(UserManager<AppUser> users) : ControllerBa
         return result.Succeeded ? NoContent() : IdentityError(result);
     }
 
+    [HttpDelete]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType<ValidationProblemDetails>(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> DeleteAccount([FromBody] DeleteAccountRequest request)
+    {
+        var user = await users.GetUserAsync(User);
+        if (user is null)
+        {
+            return Unauthorized();
+        }
+
+        if (!await users.CheckPasswordAsync(user, request.CurrentPassword))
+        {
+            ModelState.AddModelError("currentPassword", "Enter the current password to delete the account.");
+            return ValidationProblem(ModelState);
+        }
+
+        var result = await users.DeleteAsync(user);
+        if (!result.Succeeded)
+        {
+            return IdentityError(result);
+        }
+
+        AuthController.ClearSessionCookies(Response);
+        return NoContent();
+    }
+
     private ActionResult IdentityError(IdentityResult result)
     {
         if (result.Errors.Any(error => error.Code is "DuplicateEmail" or "DuplicateUserName"))

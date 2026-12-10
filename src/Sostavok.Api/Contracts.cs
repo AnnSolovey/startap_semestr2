@@ -25,6 +25,8 @@ public sealed record ChangePasswordRequest(
     [Required, StringLength(128)] string CurrentPassword,
     [Required, StringLength(128, MinimumLength = 8)] string NewPassword);
 
+public sealed record DeleteAccountRequest([Required, StringLength(128)] string CurrentPassword);
+
 public sealed record ProfileDto(Guid Id, string Name, string Surname, string Email)
 {
     public static ProfileDto From(AppUser user) => new(user.Id, user.Name, user.Surname, user.Email!);
