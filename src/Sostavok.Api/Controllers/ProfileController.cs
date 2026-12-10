@@ -8,7 +8,7 @@ namespace Sostavok.Api.Controllers;
 
 [ApiController]
 [Authorize]
-[Route("api/me")]
+[Route("api/v1/me")]
 public sealed class ProfileController(UserManager<AppUser> users) : ControllerBase
 {
     [HttpGet]

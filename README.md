@@ -44,22 +44,22 @@ podman exec sostavok-db pg_isready -U sostavok -d sostavok
 Выполните первые два запроса. Возьмите `accessToken` из ответа входа и подставьте его в последующие команды.
 
 ```bash
-curl -sS http://localhost:5080/api/auth/register -H 'Content-Type: application/json' \
+curl -sS http://localhost:5080/api/v1/auth/register -H 'Content-Type: application/json' \
   -d '{"name":"Анна","surname":"Иванова","email":"demo@example.test","password":"demo-password-123"}'
 
-curl -sS http://localhost:5080/api/auth/login -H 'Content-Type: application/json' \
+curl -sS http://localhost:5080/api/v1/auth/login -H 'Content-Type: application/json' \
   -d '{"email":"demo@example.test","password":"demo-password-123"}'
 
-curl -sS http://localhost:5080/api/lists -H 'Authorization: Bearer ACCESS_TOKEN' \
+curl -sS http://localhost:5080/api/v1/lists -H 'Authorization: Bearer ACCESS_TOKEN' \
   -H 'Content-Type: application/json' -d '{"name":"Я"}'
 
-curl -sS http://localhost:5080/api/lists/LIST_ID/items -H 'Authorization: Bearer ACCESS_TOKEN' \
+curl -sS http://localhost:5080/api/v1/lists/LIST_ID/items -H 'Authorization: Bearer ACCESS_TOKEN' \
   -H 'Content-Type: application/json' -d '{"name":"Молоко"}'
 
-curl -sS http://localhost:5080/api/scans -H 'Authorization: Bearer ACCESS_TOKEN' \
+curl -sS http://localhost:5080/api/v1/scans -H 'Authorization: Bearer ACCESS_TOKEN' \
   -H 'Content-Type: application/json' -d '{"barcode":"4600000000011"}'
 
-curl -sS http://localhost:5080/api/history -H 'Authorization: Bearer ACCESS_TOKEN'
+curl -sS http://localhost:5080/api/v1/history -H 'Authorization: Bearer ACCESS_TOKEN'
 ```
 
 Для `LIST_ID` используйте `id` из ответа создания списка. Сканирование должно вернуть `assessment.status = "matches"` и совпадение «Молоко» в списке «Я». Для сценария без совпадений возьмите `4600000000042` (Хлебцы гречневые).
@@ -104,4 +104,4 @@ Expo ──HTTP/JSON──► ASP.NET Core API ──EF Core / Npgsql──► P
 - Каталог содержит тестовые товары и карточки Open Food Facts. При повторном сканировании внешняя карточка используется до 24 часов с момента получения, затем запрашивается снова. История показывает последнее сохранённое описание со временем получения, если оно известно.
 - Проверка сравнивает введённые термины с текстом состава и тегами аллергенов и следов. Для распространённых терминов есть небольшой словарь русских форм и англоязычных тегов. Совпадения зависят от данных источника и словаря. При аллергии приложение должно предложить сверить этикетку.
 - Рекомендации используют локальный каталог, поднимают товары той же категории и исключают товары с совпадениями или без текста состава.
-- Внешние данные помечены `source: "openFoodFacts"`. Показывайте источник карточки. Лимиты, требования к User-Agent и условия повторного использования опубликованы в [документации Open Food Facts](https://openfoodfacts.github.io/documentation/docs/Product-Opener/api/).
+- Внешние данные помечены `source: "openFoodFacts"`. Показывайте источник карточки. Лимиты, требования к User-Agent и условия повторного использования опубликованы в [документации Open Food Facts](https://openfoodfacts.github.io/documentation/docs/Product-Opener/api/v1/).

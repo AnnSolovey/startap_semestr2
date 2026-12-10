@@ -14,7 +14,7 @@ using Sostavok.Api.Services;
 namespace Sostavok.Api.Controllers;
 
 [ApiController]
-[Route("api/auth")]
+[Route("api/v1/auth")]
 public sealed class AuthController(
     AppDbContext db,
     UserManager<AppUser> users,
@@ -22,6 +22,10 @@ public sealed class AuthController(
     IOptionsMonitor<BearerTokenOptions> bearerOptions,
     RequestThrottle throttle) : ControllerBase
 {
+    internal const string LegacyApiRequest = "LegacyApiRequest";
+    private const string AuthPath = "/api/v1/auth";
+    private const string LegacyAuthPath = "/api/auth";
+
     [HttpPost("register")]
     [ProducesResponseType<ProfileDto>(StatusCodes.Status201Created)]
     public async Task<IActionResult> Register(RegisterRequest request, CancellationToken cancellationToken)
@@ -52,7 +56,7 @@ public sealed class AuthController(
                 return ValidationProblem(ModelState);
             }
 
-            Response.Headers.Location = "/api/me";
+            Response.Headers.Location = "/api/v1/me";
             return await IssueTokens(user, Guid.NewGuid(), includeProfile: true, statusCode: StatusCodes.Status201Created,
                 cancellationToken);
         }
@@ -118,7 +122,11 @@ public sealed class AuthController(
         });
         Response.Cookies.Delete("refresh_token", new CookieOptions
         {
-            HttpOnly = true, Secure = true, SameSite = SameSiteMode.Lax, Path = "/api/auth"
+            HttpOnly = true, Secure = true, SameSite = SameSiteMode.Lax, Path = AuthPath
+        });
+        Response.Cookies.Delete("refresh_token", new CookieOptions
+        {
+            HttpOnly = true, Secure = true, SameSite = SameSiteMode.Lax, Path = LegacyAuthPath
         });
         return NoContent();
     }
@@ -218,7 +226,7 @@ public sealed class AuthController(
             HttpOnly = true,
             Secure = true,
             SameSite = SameSiteMode.Lax,
-            Path = "/api/auth",
+            Path = HttpContext.Items.ContainsKey(LegacyApiRequest) ? LegacyAuthPath : AuthPath,
             Expires = DateTimeOffset.UtcNow.Add(refreshLifetime)
         });
 

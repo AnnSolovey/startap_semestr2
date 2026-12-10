@@ -9,7 +9,7 @@ namespace Sostavok.Api.Controllers;
 
 [ApiController]
 [Authorize]
-[Route("api")]
+[Route("api/v1")]
 public sealed class ProductsController(AppDbContext db, CatalogService catalog, ProductChecks checks,
     RequestThrottle throttle) : ControllerBase
 {

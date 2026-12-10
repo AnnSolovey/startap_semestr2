@@ -22,33 +22,33 @@ public sealed class ApiTests(ApiFixture fixture, ITestOutputHelper output) : ICl
     {
         using var client = fixture.CreateTestClient();
         var email = NewEmail();
-        Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync("/api/me")).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync("/api/v1/me")).StatusCode);
         var profile = await Register(client, email);
         Assert.Equal("Анна", profile.GetProperty("name").GetString());
         Assert.Equal("Лебедева", profile.GetProperty("surname").GetString());
         Assert.False(profile.TryGetProperty("password", out _));
-        var duplicate = await client.PostAsJsonAsync("/api/auth/register",
+        var duplicate = await client.PostAsJsonAsync("/api/v1/auth/register",
             new { email = email.ToUpperInvariant(), password = Password, name = "Анна", surname = "Лебедева" });
         Assert.Equal(HttpStatusCode.Conflict, duplicate.StatusCode);
         Assert.Equal(HttpStatusCode.Unauthorized, (await client.PostAsJsonAsync(
-            "/api/auth/login", new { email, password = "wrong" })).StatusCode);
+            "/api/v1/auth/login", new { email, password = "wrong" })).StatusCode);
         var token = await Login(client, email.ToUpperInvariant());
         var oldRefresh = token.GetProperty("refreshToken").GetString();
-        var refreshed = await Read(await client.PostAsJsonAsync("/api/auth/refresh", new { refreshToken = oldRefresh }));
+        var refreshed = await Read(await client.PostAsJsonAsync("/api/v1/auth/refresh", new { refreshToken = oldRefresh }));
         Authorize(client, refreshed);
-        Assert.Equal(HttpStatusCode.Unauthorized, (await client.PostAsJsonAsync("/api/auth/refresh",
+        Assert.Equal(HttpStatusCode.Unauthorized, (await client.PostAsJsonAsync("/api/v1/auth/refresh",
             new { refreshToken = oldRefresh })).StatusCode);
-        Assert.Equal(HttpStatusCode.Unauthorized, (await client.PostAsJsonAsync("/api/auth/refresh",
+        Assert.Equal(HttpStatusCode.Unauthorized, (await client.PostAsJsonAsync("/api/v1/auth/refresh",
             new { refreshToken = refreshed.GetProperty("refreshToken").GetString() })).StatusCode);
-        var me = await Read(await client.GetAsync("/api/me"));
+        var me = await Read(await client.GetAsync("/api/v1/me"));
         Assert.Equal(profile.GetProperty("id").GetGuid(), me.GetProperty("id").GetGuid());
-        var updated = await Read(await client.PatchAsJsonAsync("/api/me", new { name = "Мария", surname = "Иванова" }));
+        var updated = await Read(await client.PatchAsJsonAsync("/api/v1/me", new { name = "Мария", surname = "Иванова" }));
         Assert.Equal("Мария", updated.GetProperty("name").GetString());
 
-        var change = await client.PutAsJsonAsync("/api/me/password",
+        var change = await client.PutAsJsonAsync("/api/v1/me/password",
             new { currentPassword = Password, newPassword = "New-password-456!" });
         Assert.Equal(HttpStatusCode.NoContent, change.StatusCode);
-        Assert.Equal(HttpStatusCode.Unauthorized, (await client.PostAsJsonAsync("/api/auth/refresh",
+        Assert.Equal(HttpStatusCode.Unauthorized, (await client.PostAsJsonAsync("/api/v1/auth/refresh",
             new { refreshToken = token.GetProperty("refreshToken").GetString() })).StatusCode);
         await Login(client, email, "New-password-456!");
     }
@@ -58,17 +58,17 @@ public sealed class ApiTests(ApiFixture fixture, ITestOutputHelper output) : ICl
     {
         using var owner = await NewUser();
         using var other = await NewUser();
-        Assert.Empty((await Read(await owner.GetAsync("/api/lists"))).EnumerateArray());
-        var list = await Read(await owner.PostAsJsonAsync("/api/lists", new { name = "  Работа  " }));
+        Assert.Empty((await Read(await owner.GetAsync("/api/v1/lists"))).EnumerateArray());
+        var list = await Read(await owner.PostAsJsonAsync("/api/v1/lists", new { name = "  Работа  " }));
         Assert.Equal("Работа", list.GetProperty("name").GetString());
-        var path = $"/api/lists/{list.GetProperty("id").GetGuid()}";
+        var path = $"/api/v1/lists/{list.GetProperty("id").GetGuid()}";
         foreach (var name in new[] { "Школа", "Поездки", "Питание" })
         {
             Assert.Equal(HttpStatusCode.Created,
-                (await owner.PostAsJsonAsync("/api/lists", new { name })).StatusCode);
+                (await owner.PostAsJsonAsync("/api/v1/lists", new { name })).StatusCode);
         }
-        Assert.Equal(4, (await Read(await owner.GetAsync("/api/lists"))).GetArrayLength());
-        Assert.Equal(HttpStatusCode.Conflict, (await owner.PostAsJsonAsync("/api/lists", new { name = "работа" })).StatusCode);
+        Assert.Equal(4, (await Read(await owner.GetAsync("/api/v1/lists"))).GetArrayLength());
+        Assert.Equal(HttpStatusCode.Conflict, (await owner.PostAsJsonAsync("/api/v1/lists", new { name = "работа" })).StatusCode);
         var renamed = await owner.PutAsJsonAsync(path, new { name = "Новая работа" });
         Assert.Equal(HttpStatusCode.OK, renamed.StatusCode);
         Assert.Equal("Новая работа", (await Read(renamed)).GetProperty("name").GetString());
@@ -84,7 +84,7 @@ public sealed class ApiTests(ApiFixture fixture, ITestOutputHelper output) : ICl
         Assert.Equal(HttpStatusCode.NotFound, (await other.DeleteAsync(path)).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await other.PostAsJsonAsync(
             path + "/items", new { name = "Соя" })).StatusCode);
-        Assert.Empty((await Read(await other.GetAsync("/api/lists"))).EnumerateArray());
+        Assert.Empty((await Read(await other.GetAsync("/api/v1/lists"))).EnumerateArray());
         var afterRemoval = await Read(await owner.DeleteAsync(path + "/items?name=" + Uri.EscapeDataString("молоко")));
         Assert.Equal(new[] { "Ёжевика" }, afterRemoval.GetProperty("items").EnumerateArray().Select(x => x.GetString()).ToArray());
         Assert.Equal(HttpStatusCode.NoContent, (await owner.DeleteAsync(path)).StatusCode);
@@ -107,20 +107,20 @@ public sealed class ApiTests(ApiFixture fixture, ITestOutputHelper output) : ICl
         var id = milk.GetProperty("id").GetGuid();
         Assert.Equal(id, repeated.GetProperty("id").GetGuid());
         Assert.Equal(2, repeated.GetProperty("scanCount").GetInt32());
-        var history = await Read(await owner.GetAsync("/api/history"));
+        var history = await Read(await owner.GetAsync("/api/v1/history"));
         Assert.Equal(2, history.GetArrayLength());
         Assert.Equal(id, history[0].GetProperty("id").GetGuid());
-        var found = await Read(await owner.GetAsync("/api/history?q=" + Uri.EscapeDataString("МОЛОКО")));
+        var found = await Read(await owner.GetAsync("/api/v1/history?q=" + Uri.EscapeDataString("МОЛОКО")));
         Assert.Equal(1, found.GetArrayLength());
-        Assert.Equal(0, (await Read(await other.GetAsync("/api/history"))).GetArrayLength());
-        Assert.Equal(HttpStatusCode.NotFound, (await other.DeleteAsync($"/api/history/{id}")).StatusCode);
+        Assert.Equal(0, (await Read(await other.GetAsync("/api/v1/history"))).GetArrayLength());
+        Assert.Equal(HttpStatusCode.NotFound, (await other.DeleteAsync($"/api/v1/history/{id}")).StatusCode);
 
         (await owner.DeleteAsync(path)).EnsureSuccessStatusCode();
-        Assert.Equal("noMatches", Status((await Read(await owner.GetAsync("/api/history")))[0]));
-        Assert.Equal(HttpStatusCode.NoContent, (await owner.DeleteAsync($"/api/history/{id}")).StatusCode);
-        Assert.Equal(1, (await Read(await owner.GetAsync("/api/history"))).GetArrayLength());
-        Assert.Equal(HttpStatusCode.NoContent, (await owner.DeleteAsync("/api/history")).StatusCode);
-        Assert.Equal(0, (await Read(await owner.GetAsync("/api/history"))).GetArrayLength());
+        Assert.Equal("noMatches", Status((await Read(await owner.GetAsync("/api/v1/history")))[0]));
+        Assert.Equal(HttpStatusCode.NoContent, (await owner.DeleteAsync($"/api/v1/history/{id}")).StatusCode);
+        Assert.Equal(1, (await Read(await owner.GetAsync("/api/v1/history"))).GetArrayLength());
+        Assert.Equal(HttpStatusCode.NoContent, (await owner.DeleteAsync("/api/v1/history")).StatusCode);
+        Assert.Equal(0, (await Read(await owner.GetAsync("/api/v1/history"))).GetArrayLength());
     }
 
     [Fact]
@@ -128,7 +128,7 @@ public sealed class ApiTests(ApiFixture fixture, ITestOutputHelper output) : ICl
     {
         using var client = fixture.CreateTestClient();
         var email = NewEmail();
-        var response = await client.PostAsJsonAsync("/api/auth/register",
+        var response = await client.PostAsJsonAsync("/api/v1/auth/register",
             new { email, password = Password, name = "Анна", surname = "Лебедева" });
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
         using var profile = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
@@ -139,19 +139,19 @@ public sealed class ApiTests(ApiFixture fixture, ITestOutputHelper output) : ICl
             && value.Contains("secure", StringComparison.OrdinalIgnoreCase)
             && value.Contains("samesite=lax", StringComparison.OrdinalIgnoreCase));
         Assert.Contains(cookies, value => value.Contains("refresh_token=")
-            && value.Contains("path=/api/auth", StringComparison.OrdinalIgnoreCase));
+            && value.Contains("path=/api/v1/auth", StringComparison.OrdinalIgnoreCase));
         client.DefaultRequestHeaders.Add("Cookie", accessCookie.Split(';', 2)[0]);
-        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/api/me")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/api/v1/me")).StatusCode);
         client.DefaultRequestHeaders.Remove("Cookie");
         Authorize(client, profile.RootElement);
         var listPath = await CreateList(client, "Избегать", "Молоко");
-        var updated = await client.PatchAsJsonAsync("/api/me", new { name = "Мария", surname = "Лебедева" });
+        var updated = await client.PatchAsJsonAsync("/api/v1/me", new { name = "Мария", surname = "Лебедева" });
         Assert.Equal(HttpStatusCode.OK, updated.StatusCode);
 
         var refreshToken = profile.RootElement.GetProperty("refreshToken").GetString();
-        Assert.Equal(HttpStatusCode.NoContent, (await client.PostAsync("/api/auth/logout", null)).StatusCode);
-        Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync("/api/me")).StatusCode);
-        Assert.Equal(HttpStatusCode.Unauthorized, (await client.PostAsJsonAsync("/api/auth/refresh",
+        Assert.Equal(HttpStatusCode.NoContent, (await client.PostAsync("/api/v1/auth/logout", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await client.GetAsync("/api/v1/me")).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await client.PostAsJsonAsync("/api/v1/auth/refresh",
             new { refreshToken })).StatusCode);
 
         await using var scope = fixture.Services.CreateAsyncScope();
@@ -161,7 +161,7 @@ public sealed class ApiTests(ApiFixture fixture, ITestOutputHelper output) : ICl
 
         var token = await Login(client, email);
         Authorize(client, token);
-        Assert.Equal("Мария", (await Read(await client.GetAsync("/api/me"))).GetProperty("name").GetString());
+        Assert.Equal("Мария", (await Read(await client.GetAsync("/api/v1/me"))).GetProperty("name").GetString());
         var persistedList = await Read(await client.GetAsync(listPath));
         Assert.Equal(new[] { "Молоко" }, persistedList.GetProperty("items").EnumerateArray()
             .Select(item => item.GetString()).ToArray());
@@ -177,10 +177,10 @@ public sealed class ApiTests(ApiFixture fixture, ITestOutputHelper output) : ICl
 
         for (var attempt = 0; attempt < 10; attempt++)
         {
-            Assert.Equal(HttpStatusCode.Unauthorized, (await client.PostAsJsonAsync("/api/auth/login",
+            Assert.Equal(HttpStatusCode.Unauthorized, (await client.PostAsJsonAsync("/api/v1/auth/login",
                 new { email, password = "wrong-password" })).StatusCode);
         }
-        var loginLimit = await client.PostAsJsonAsync("/api/auth/login",
+        var loginLimit = await client.PostAsJsonAsync("/api/v1/auth/login",
             new { email, password = "wrong-password" });
         Assert.Equal(HttpStatusCode.TooManyRequests, loginLimit.StatusCode);
         Assert.True(int.TryParse(loginLimit.Headers.RetryAfter?.ToString(), out var loginRetryAfter));
@@ -199,7 +199,7 @@ public sealed class ApiTests(ApiFixture fixture, ITestOutputHelper output) : ICl
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
         await db.Database.ExecuteSqlInterpolatedAsync(
             $"UPDATE \"RequestRateLimits\" SET \"WindowStartedAt\" = {DateTimeOffset.UtcNow.AddMinutes(-2)}");
-        Assert.Equal(HttpStatusCode.Unauthorized, (await client.PostAsJsonAsync("/api/auth/login",
+        Assert.Equal(HttpStatusCode.Unauthorized, (await client.PostAsJsonAsync("/api/v1/auth/login",
             new { email, password = "wrong-password" })).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await ScanResponse(client, Milk)).StatusCode);
     }
@@ -220,9 +220,9 @@ public sealed class ApiTests(ApiFixture fixture, ITestOutputHelper output) : ICl
             scanTimes.Add(timer.Elapsed.TotalMilliseconds);
         }
         scanTimes.Sort();
-        Assert.True(scanTimes[(int)Math.Ceiling(.95 * scanTimes.Count) - 1] < 300,
-            $"Cached scan p95 exceeded 300 ms: {scanTimes[^1]:F1} ms.");
-        output.WriteLine($"TC-13 cached scan p95: {scanTimes[(int)Math.Ceiling(.95 * scanTimes.Count) - 1]:F2} ms over {scanTimes.Count} requests.");
+        var p95 = scanTimes[(int)Math.Ceiling(.95 * scanTimes.Count) - 1];
+        Assert.True(p95 <= 300, $"Cached scan p95 exceeded 300 ms: {p95:F2} ms.");
+        output.WriteLine($"TC-13 cached scan p95: {p95:F2} ms over {scanTimes.Count} requests.");
     }
 
     [Fact]
@@ -253,7 +253,7 @@ public sealed class ApiTests(ApiFixture fixture, ITestOutputHelper output) : ICl
         Assert.Equal(4, fixture.CatalogRequestCount("00012345678907"));
         Assert.Equal(4, fixture.CatalogRequestCount("00012345678909"));
         Assert.Equal(HttpStatusCode.BadRequest, (await ScanResponse(client, " ")).StatusCode);
-        Assert.Equal(3, (await Read(await client.GetAsync("/api/history"))).GetArrayLength());
+        Assert.Equal(3, (await Read(await client.GetAsync("/api/v1/history"))).GetArrayLength());
 
         await using var scope = fixture.Services.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
@@ -274,16 +274,16 @@ public sealed class ApiTests(ApiFixture fixture, ITestOutputHelper output) : ICl
     {
         using var client = await NewUser();
         await CreateList(client, "Я", "Молоко");
-        var card = await Read(await client.GetAsync($"/api/products?barcode={Milk}"));
+        var card = await Read(await client.GetAsync($"/api/v1/products?barcode={Milk}"));
         Assert.Equal("matches", Status(card));
-        var recommendations = await Read(await client.GetAsync($"/api/products/recommendations?barcode={Milk}"));
+        var recommendations = await Read(await client.GetAsync($"/api/v1/products/recommendations?barcode={Milk}"));
         Assert.NotEmpty(recommendations.EnumerateArray());
         Assert.All(recommendations.EnumerateArray(), item =>
         {
             Assert.NotEqual(Milk, item.GetProperty("product").GetProperty("barcode").GetString());
             Assert.Equal("noMatches", Status(item));
         });
-        Assert.Equal(0, (await Read(await client.GetAsync("/api/history"))).GetArrayLength());
+        Assert.Equal(0, (await Read(await client.GetAsync("/api/v1/history"))).GetArrayLength());
     }
 
     [Fact]
@@ -293,14 +293,14 @@ public sealed class ApiTests(ApiFixture fixture, ITestOutputHelper output) : ICl
         var results = await Task.WhenAll(Enumerable.Range(0, 8).Select(_ => Scan(client, "00012345678910")));
         var ids = results.Select(result => result.GetProperty("id").GetGuid());
         Assert.Single(ids.Distinct());
-        Assert.Single((await Read(await client.GetAsync("/api/history"))).EnumerateArray());
+        Assert.Single((await Read(await client.GetAsync("/api/v1/history"))).EnumerateArray());
     }
 
     [Fact]
     public async Task HistoryPrunesTheOldestEntryAfterTheLimit()
     {
         using var client = await NewUser();
-        var profile = await Read(await client.GetAsync("/api/me"));
+        var profile = await Read(await client.GetAsync("/api/v1/me"));
         var userId = profile.GetProperty("id").GetGuid();
         await using var scope = fixture.Services.CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
@@ -317,16 +317,26 @@ public sealed class ApiTests(ApiFixture fixture, ITestOutputHelper output) : ICl
         await db.SaveChangesAsync();
 
         var latest = await Scan(client, Milk);
-        var history = await Read(await client.GetAsync("/api/history"));
+        var history = await Read(await client.GetAsync("/api/v1/history"));
         Assert.Equal(200, history.GetArrayLength());
         Assert.Equal(latest.GetProperty("id").GetGuid(), history[0].GetProperty("id").GetGuid());
-        var timer = Stopwatch.StartNew();
-        var firstPage = await Read(await client.GetAsync("/api/history?page=1&pageSize=20"));
-        timer.Stop();
-        Assert.Equal(20, firstPage.GetArrayLength());
-        Assert.True(timer.Elapsed < TimeSpan.FromMilliseconds(200),
-            $"The first 20 history rows took {timer.Elapsed.TotalMilliseconds:F1} ms.");
-        output.WriteLine($"TC-13 first history page (20 rows): {timer.Elapsed.TotalMilliseconds:F2} ms.");
+        var historyTimes = await Task.WhenAll(Enumerable.Range(0, 4).Select(async _ =>
+        {
+            var samples = new List<double>();
+            for (var request = 0; request < 5; request++)
+            {
+                var timer = Stopwatch.StartNew();
+                var firstPage = await Read(await client.GetAsync("/api/v1/history?page=1&pageSize=20"));
+                timer.Stop();
+                Assert.Equal(20, firstPage.GetArrayLength());
+                samples.Add(timer.Elapsed.TotalMilliseconds);
+            }
+            return samples;
+        }));
+        var ordered = historyTimes.SelectMany(samples => samples).Order().ToArray();
+        var p95 = ordered[(int)Math.Ceiling(.95 * ordered.Length) - 1];
+        Assert.True(p95 <= 200, $"History page p95 exceeded 200 ms: {p95:F2} ms.");
+        output.WriteLine($"TC-13 history page p95: {p95:F2} ms over {ordered.Length} requests.");
         Assert.Equal(200, await db.History.CountAsync(entry => entry.UserId == userId));
         Assert.False(await db.History.AnyAsync(entry => entry.UserId == userId && entry.Barcode == products[0].Barcode));
     }
@@ -335,15 +345,15 @@ public sealed class ApiTests(ApiFixture fixture, ITestOutputHelper output) : ICl
     public async Task EmailChangeRequiresTheCurrentPasswordAndKeepsTheSameAccount()
     {
         using var client = await NewUser();
-        var original = await Read(await client.GetAsync("/api/me"));
+        var original = await Read(await client.GetAsync("/api/v1/me"));
         var email = NewEmail();
-        var invalid = await client.PatchAsJsonAsync("/api/me", new { name = "Анна", surname = "Лебедева", email });
+        var invalid = await client.PatchAsJsonAsync("/api/v1/me", new { name = "Анна", surname = "Лебедева", email });
         Assert.Equal(HttpStatusCode.BadRequest, invalid.StatusCode);
-        var updated = await Read(await client.PatchAsJsonAsync("/api/me",
+        var updated = await Read(await client.PatchAsJsonAsync("/api/v1/me",
             new { name = "Анна", surname = "Лебедева", email, currentPassword = Password }));
         Assert.Equal(email, updated.GetProperty("email").GetString());
         Authorize(client, await Login(client, email));
-        var loggedIn = await Read(await client.GetAsync("/api/me"));
+        var loggedIn = await Read(await client.GetAsync("/api/v1/me"));
         Assert.Equal(original.GetProperty("id").GetGuid(), loggedIn.GetProperty("id").GetGuid());
     }
 
@@ -359,11 +369,11 @@ public sealed class ApiTests(ApiFixture fixture, ITestOutputHelper output) : ICl
     private static string NewEmail() => $"{Guid.NewGuid():N}@example.test";
 
     private static async Task<JsonElement> Register(HttpClient client, string email) =>
-        await Read(await client.PostAsJsonAsync("/api/auth/register",
+        await Read(await client.PostAsJsonAsync("/api/v1/auth/register",
             new { email, password = Password, name = "Анна", surname = "Лебедева" }));
 
     private static async Task<JsonElement> Login(HttpClient client, string email, string password = Password) =>
-        await Read(await client.PostAsJsonAsync("/api/auth/login", new { email, password }));
+        await Read(await client.PostAsJsonAsync("/api/v1/auth/login", new { email, password }));
 
     private static void Authorize(HttpClient client, JsonElement token) =>
         client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
@@ -371,13 +381,13 @@ public sealed class ApiTests(ApiFixture fixture, ITestOutputHelper output) : ICl
 
     private static async Task<string> CreateList(HttpClient client, string listName, string ingredient)
     {
-        var existing = await Read(await client.GetAsync("/api/lists"));
+        var existing = await Read(await client.GetAsync("/api/v1/lists"));
         var list = existing.EnumerateArray().FirstOrDefault(x => x.GetProperty("name").GetString() == listName);
         if (list.ValueKind == JsonValueKind.Undefined)
         {
-            list = await Read(await client.PostAsJsonAsync("/api/lists", new { name = listName }));
+            list = await Read(await client.PostAsJsonAsync("/api/v1/lists", new { name = listName }));
         }
-        var path = $"/api/lists/{list.GetProperty("id").GetGuid()}";
+        var path = $"/api/v1/lists/{list.GetProperty("id").GetGuid()}";
         await AddIngredient(client, path, ingredient);
         return path;
     }
@@ -386,7 +396,7 @@ public sealed class ApiTests(ApiFixture fixture, ITestOutputHelper output) : ICl
         await Read(await client.PostAsJsonAsync(path + "/items", new { name }));
 
     private static Task<HttpResponseMessage> ScanResponse(HttpClient client, string barcode) =>
-        client.PostAsJsonAsync("/api/scans", new { barcode });
+        client.PostAsJsonAsync("/api/v1/scans", new { barcode });
 
     private static async Task<JsonElement> Scan(HttpClient client, string barcode) =>
         await Read(await ScanResponse(client, barcode));

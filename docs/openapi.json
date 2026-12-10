@@ -6,7 +6,7 @@
   },
   "servers": [
     {
-      "url": "http://127.0.0.1:5090/"
+      "url": "http://app/"
     }
   ],
   "paths": {
@@ -22,7 +22,7 @@
         }
       }
     },
-    "/api/auth/register": {
+    "/api/v1/auth/register": {
       "post": {
         "tags": [
           "Auth"
@@ -71,7 +71,7 @@
         }
       }
     },
-    "/api/auth/login": {
+    "/api/v1/auth/login": {
       "post": {
         "tags": [
           "Auth"
@@ -120,7 +120,7 @@
         }
       }
     },
-    "/api/auth/logout": {
+    "/api/v1/auth/logout": {
       "post": {
         "tags": [
           "Auth"
@@ -140,7 +140,7 @@
         ]
       }
     },
-    "/api/auth/refresh": {
+    "/api/v1/auth/refresh": {
       "post": {
         "tags": [
           "Auth"
@@ -189,7 +189,7 @@
         }
       }
     },
-    "/api/lists": {
+    "/api/v1/lists": {
       "get": {
         "tags": [
           "Lists"
@@ -290,7 +290,7 @@
         ]
       }
     },
-    "/api/lists/{id}": {
+    "/api/v1/lists/{id}": {
       "get": {
         "tags": [
           "Lists"
@@ -499,7 +499,7 @@
         ]
       }
     },
-    "/api/lists/{id}/items": {
+    "/api/v1/lists/{id}/items": {
       "post": {
         "tags": [
           "Lists"
@@ -620,7 +620,7 @@
         ]
       }
     },
-    "/api/scans": {
+    "/api/v1/scans": {
       "post": {
         "tags": [
           "Products"
@@ -677,7 +677,7 @@
         ]
       }
     },
-    "/api/products": {
+    "/api/v1/products": {
       "get": {
         "tags": [
           "Products"
@@ -723,7 +723,7 @@
         ]
       }
     },
-    "/api/products/recommendations": {
+    "/api/v1/products/recommendations": {
       "get": {
         "tags": [
           "Products"
@@ -778,7 +778,7 @@
         ]
       }
     },
-    "/api/history": {
+    "/api/v1/history": {
       "get": {
         "tags": [
           "Products"
@@ -901,7 +901,7 @@
         ]
       }
     },
-    "/api/history/{id}": {
+    "/api/v1/history/{id}": {
       "delete": {
         "tags": [
           "Products"
@@ -932,7 +932,7 @@
         ]
       }
     },
-    "/api/me": {
+    "/api/v1/me": {
       "get": {
         "tags": [
           "Profile"
@@ -1024,7 +1024,7 @@
         ]
       }
     },
-    "/api/me/password": {
+    "/api/v1/me/password": {
       "put": {
         "tags": [
           "Profile"
@@ -1465,7 +1465,7 @@
     "securitySchemes": {
       "Bearer": {
         "type": "http",
-        "description": "Access token из ответа /api/auth/login.",
+        "description": "Access token из ответа /api/v1/auth/login.",
         "scheme": "bearer"
       },
       "AccessCookie": {

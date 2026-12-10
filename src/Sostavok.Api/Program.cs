@@ -1,3 +1,4 @@
+using Sostavok.Api.Controllers;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -26,7 +27,7 @@ builder.Services.AddOpenApi(options => options.AddDocumentTransformer((document,
     {
         Type = SecuritySchemeType.Http,
         Scheme = "bearer",
-        Description = "Access token из ответа /api/auth/login."
+        Description = "Access token из ответа /api/v1/auth/login."
     };
     securitySchemes["AccessCookie"] = new OpenApiSecurityScheme
     {
@@ -39,7 +40,7 @@ builder.Services.AddOpenApi(options => options.AddDocumentTransformer((document,
     foreach (var (path, pathItem) in document.Paths)
     {
         if (pathItem is null || path == "/health"
-            || path.StartsWith("/api/auth/", StringComparison.Ordinal) && path != "/api/auth/logout")
+            || path.StartsWith("/api/v1/auth/", StringComparison.Ordinal) && path != "/api/v1/auth/logout")
         {
             continue;
         }
@@ -133,6 +134,18 @@ app.UseExceptionHandler();
 app.UseForwardedHeaders();
 app.Use(async (context, next) =>
 {
+    if (context.Request.Path.StartsWithSegments("/api", out var remainder)
+        && !remainder.StartsWithSegments("/v1"))
+    {
+        context.Items[AuthController.LegacyApiRequest] = true;
+        context.Request.Path = new PathString("/api/v1").Add(remainder);
+    }
+
+    await next();
+});
+app.UseRouting();
+app.Use(async (context, next) =>
+{
     if (!context.Request.Headers.ContainsKey("Authorization")
         && context.Request.Cookies.TryGetValue("access_token", out var accessToken))
     {
@@ -151,8 +164,8 @@ app.UseAuthentication();
 app.Use(async (context, next) =>
 {
     var path = context.Request.Path;
-    var anonymousAuthRoute = path == "/api/auth/register" || path == "/api/auth/login"
-        || path == "/api/auth/refresh";
+    var anonymousAuthRoute = path == "/api/v1/auth/register" || path == "/api/v1/auth/login"
+        || path == "/api/v1/auth/refresh";
     if (!anonymousAuthRoute && context.User.Identity?.IsAuthenticated == true)
     {
         var signIn = context.RequestServices.GetRequiredService<SignInManager<AppUser>>();

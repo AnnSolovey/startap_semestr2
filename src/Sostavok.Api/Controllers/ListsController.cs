@@ -8,7 +8,7 @@ namespace Sostavok.Api.Controllers;
 
 [ApiController]
 [Authorize]
-[Route("api/lists")]
+[Route("api/v1/lists")]
 public sealed class ListsController(AppDbContext db) : ControllerBase
 {
     private Guid UserId => Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);

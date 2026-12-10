@@ -1,5 +1,7 @@
 # Подключение Expo к API СоставОК
 
+Для новых подключений используйте маршруты /api/v1/… из примеров. Адрес сервера в `EXPO_PUBLIC_API_URL` остаётся без префикса API. Старые маршруты /api/… доступны для совместимости.
+
 Инструкция рассчитана на [версию фронтенда a3c486a](https://github.com/RudeAnt/sostavok/tree/a3c486a378adf0badb1203bf75d1699a6502d78f). Почти все изменения находятся в `App.js`. Камера, сканирование из галереи, ручной ввод, навигация и оформление экранов используют существующий код. Добавьте один файл `src/api.js` для сетевых запросов.
 
 ## 1. Настройте адрес сервера
@@ -84,7 +86,7 @@ export function createSostavokApi(writeRefreshToken) {
     if (refreshing?.generation === generation) return refreshing.promise;
 
     const promise = (async () => {
-      const next = await send('/api/auth/refresh', {
+      const next = await send('/api/v1/auth/refresh', {
         method: 'POST', body: { refreshToken: session.refreshToken },
       });
       requireCurrent(expected);
@@ -146,12 +148,12 @@ const api = createSostavokApi(async (refreshToken) => {
 
 | Место в `App.js` | Изменение |
 | --- | --- |
-| `Root`, загрузка состояния | Держите React-состояние `user` и `ud` для рендера. После входа или восстановления сессии загрузите через `Promise.all` `GET /api/me`, `GET /api/lists`, `GET /api/history`. Сохраните профиль в `user`, а списки и историю — в `ud.lists` и `ud.history`. После загрузки откройте `home`. Отдельно отображайте загрузку и ошибку сервера. |
-| `Auth1`, `Root.app.login` | Вызовите `POST /api/auth/login` с `{email, password}` и `auth: false`. Передайте ответ в `await api.setSession(tokens)`. Затем загрузите данные аккаунта. Для `401` покажите «Неверный e-mail или пароль». |
-| `Auth2.register` | Оставьте проверку одинаковых паролей и требуйте от 8 до 128 символов. Вызовите `POST /api/auth/register` с `{name, surname, email, password}`, `auth: false`. Ответ `201` содержит профиль, access- и refresh-токены; передайте его в `await api.setSession(tokens)` и загрузите аккаунт. Отдельный вход после регистрации не нужен. Для `409` покажите, что e-mail уже занят. |
-| `Root.app.logout` | Вызовите `POST /api/auth/logout` с текущей авторизацией. По `204` вызовите `api.setSession(null)`, очистите `user` и серверные поля `ud`, верните навигацию на `auth1`. Учётная запись и серверные списки остаются в базе; при повторном входе загрузите их заново. |
-| `EditProfileScreen.save` | Вызовите `PATCH /api/me` с `{name, surname}`. При изменении e-mail добавьте `email` и запросите у пользователя `currentPassword`. Сохраните профиль из ответа. Если оставляете аватар, храните его URI только на устройстве по `user.id`. |
-| `PasswordScreen.save` | Вызовите `PUT /api/me/password` с `{currentPassword: oldP, newPassword: newP}`. По `204` выйдите из приложения и предложите войти с новым паролем. |
+| `Root`, загрузка состояния | Держите React-состояние `user` и `ud` для рендера. После входа или восстановления сессии загрузите через `Promise.all` `GET /api/v1/me`, `GET /api/v1/lists`, `GET /api/v1/history`. Сохраните профиль в `user`, а списки и историю — в `ud.lists` и `ud.history`. После загрузки откройте `home`. Отдельно отображайте загрузку и ошибку сервера. |
+| `Auth1`, `Root.app.login` | Вызовите `POST /api/v1/auth/login` с `{email, password}` и `auth: false`. Передайте ответ в `await api.setSession(tokens)`. Затем загрузите данные аккаунта. Для `401` покажите «Неверный e-mail или пароль». |
+| `Auth2.register` | Оставьте проверку одинаковых паролей и требуйте от 8 до 128 символов. Вызовите `POST /api/v1/auth/register` с `{name, surname, email, password}`, `auth: false`. Ответ `201` содержит профиль, access- и refresh-токены; передайте его в `await api.setSession(tokens)` и загрузите аккаунт. Отдельный вход после регистрации не нужен. Для `409` покажите, что e-mail уже занят. |
+| `Root.app.logout` | Вызовите `POST /api/v1/auth/logout` с текущей авторизацией. По `204` вызовите `api.setSession(null)`, очистите `user` и серверные поля `ud`, верните навигацию на `auth1`. Учётная запись и серверные списки остаются в базе; при повторном входе загрузите их заново. |
+| `EditProfileScreen.save` | Вызовите `PATCH /api/v1/me` с `{name, surname}`. При изменении e-mail добавьте `email` и запросите у пользователя `currentPassword`. Сохраните профиль из ответа. Если оставляете аватар, храните его URI только на устройстве по `user.id`. |
+| `PasswordScreen.save` | Вызовите `PUT /api/v1/me/password` с `{currentPassword: oldP, newPassword: newP}`. По `204` выйдите из приложения и предложите войти с новым паролем. |
 
 Уберите сохранение `state.users`, паролей и серверных данных в `sostavok_v1`. Старый ключ содержит демонстрационные пароли. Первую проверку проводите с новой серверной учётной записью. Если нужны локальные демо-функции, храните в отдельном ключе только их данные, с привязкой по `user.id`. После регистрации пользователь создаёт нужные списки самостоятельно; историю он заполняет сканированием.
 
@@ -163,64 +165,64 @@ const api = createSostavokApi(async (refreshToken) => {
 
 | Место в `App.js` | Вызов и обновление состояния |
 | --- | --- |
-| `ListsScreen.add` | `POST /api/lists` с `{name}`. Добавьте объект из ответа в `ud.lists` и закройте форму. |
-| Переименование списка | `PUT /api/lists/{id}` с `{name}`. Сохраните обновлённый объект из ответа. Для совместимости доступен также `PATCH`. |
-| `ListsScreen`, удаление в долгом нажатии | `DELETE /api/lists/{id}`. Удалите объект из `ud.lists` по `id` после `204`. |
-| `ListScreen.add` | `POST /api/lists/{id}/items` с `{name}`. Замените соответствующий список объектом из ответа. |
-| `ListScreen`, кнопка удаления ингредиента | `DELETE /api/lists/{id}/items?name=` + `encodeURIComponent(it)`. Замените список объектом из ответа. |
-| `HistoryScreen`, открытие | Загрузите свежий `GET /api/history`, чтобы совпадения отражали актуальные списки. Сохраните в `ud.history`. При необходимости передавайте `page` и `pageSize` для страниц истории. Текущий локальный поиск по `q` можно сохранить, либо запрашивать `GET /api/history?q=…` с кодированием запроса и задержкой ввода. |
-| `HistoryScreen`, удаление записи | `DELETE /api/history/{id}`. Удалите запись из `ud.history` после `204`. |
-| `HistoryScreen.clear` | `DELETE /api/history`. Установите `history: []` после `204`. |
+| `ListsScreen.add` | `POST /api/v1/lists` с `{name}`. Добавьте объект из ответа в `ud.lists` и закройте форму. |
+| Переименование списка | `PUT /api/v1/lists/{id}` с `{name}`. Сохраните обновлённый объект из ответа. Для совместимости доступен также `PATCH`. |
+| `ListsScreen`, удаление в долгом нажатии | `DELETE /api/v1/lists/{id}`. Удалите объект из `ud.lists` по `id` после `204`. |
+| `ListScreen.add` | `POST /api/v1/lists/{id}/items` с `{name}`. Замените соответствующий список объектом из ответа. |
+| `ListScreen`, кнопка удаления ингредиента | `DELETE /api/v1/lists/{id}/items?name=` + `encodeURIComponent(it)`. Замените список объектом из ответа. |
+| `HistoryScreen`, открытие | Загрузите свежий `GET /api/v1/history`, чтобы совпадения отражали актуальные списки. Сохраните в `ud.history`. При необходимости передавайте `page` и `pageSize` для страниц истории. Текущий локальный поиск по `q` можно сохранить, либо запрашивать `GET /api/v1/history?q=…` с кодированием запроса и задержкой ввода. |
+| `HistoryScreen`, удаление записи | `DELETE /api/v1/history/{id}`. Удалите запись из `ud.history` после `204`. |
+| `HistoryScreen.clear` | `DELETE /api/v1/history`. Установите `history: []` после `204`. |
 
-Для любой мутации применяйте результат после успешного ответа. На время запроса блокируйте повторное нажатие. `409` для списка или ингредиента означает дубль. После `404` для изменённого списка обновите `GET /api/lists` и объясните, что данные могли измениться. Сервер ограничивает вход десятью попытками в минуту с одного IP-адреса и сканирование — 30 запросами в минуту на пользователя. При `429` повторите запрос после интервала из `Retry-After`.
+Для любой мутации применяйте результат после успешного ответа. На время запроса блокируйте повторное нажатие. `409` для списка или ингредиента означает дубль. После `404` для изменённого списка обновите `GET /api/v1/lists` и объясните, что данные могли измениться. Сервер ограничивает вход десятью попытками в минуту с одного IP-адреса и сканирование — 30 запросами в минуту на пользователя. При `429` повторите запрос после интервала из `Retry-After`.
 
 ## 5. Подключите сканер, карточку и рекомендации
 
-1. В `ScannerScreen.handleCode` замените `fetchProduct` на запрос ниже. Передавайте ровно строку из камеры, галереи или ручного поля. При успехе обновите запись в `ud.history` по серверному `id` или загрузите `GET /api/history`. Уберите создание локальной записи из `app.addHistory`.
+1. В `ScannerScreen.handleCode` замените `fetchProduct` на запрос ниже. Передавайте ровно строку из камеры, галереи или ручного поля. При успехе обновите запись в `ud.history` по серверному `id` или загрузите `GET /api/v1/history`. Уберите создание локальной записи из `app.addHistory`.
 
    ```javascript
-   const entry = await api.request('/api/scans', {
+   const entry = await api.request('/api/v1/scans', {
      method: 'POST', body: { barcode: String(code).trim() },
    });
    nav.replace('product', { product: entry.product, assessment: entry.assessment });
    ```
 
    Сохраните `lock` и сбрасывайте `busy` в `finally`. Для `404` используйте экран «Товар не найден», для `503` или сетевого сбоя — «Повторить». Для `400` покажите «Проверьте штрихкод» и разрешите новый ввод. Ошибку `401` после попытки обновить сессию обработайте на уровне аккаунта. Если форма заявки осталась локальной, текст обещания добавить товар в каталог замените явным указанием на демо-режим.
-2. В `ProductScreen` вместо `checkProduct` используйте `params.assessment.lists`. Показывайте `found` внутри каждого списка и используйте `listId` как ключ. При открытии из истории передайте `{product: h.product, assessment: h.assessment}`. Чтобы обновить результат после изменения списков, при открытии карточки запросите `GET /api/products?barcode=` + `encodeURIComponent(p.barcode)`. Этот запрос не создаёт запись истории.
+2. В `ProductScreen` вместо `checkProduct` используйте `params.assessment.lists`. Показывайте `found` внутри каждого списка и используйте `listId` как ключ. При открытии из истории передайте `{product: h.product, assessment: h.assessment}`. Чтобы обновить результат после изменения списков, при открытии карточки запросите `GET /api/v1/products?barcode=` + `encodeURIComponent(p.barcode)`. Этот запрос не создаёт запись истории.
 3. Карточка и `HistoryScreen` должны различать все три статуса. Для `matches` покажите совпадения. Для `noMatches` подпишите «В доступном составе совпадений не найдено». Для `insufficientData` покажите нейтральную плашку «Данных о составе недостаточно». Для истории замените бинарный `VerdictPill` на существующий `Pill` с текстом по статусу. Укажите источник «Open Food Facts» для `source === 'openFoodFacts'` и предложите сверить состав на упаковке.
-4. Замените `getRecommendations` в карточке и на экране рекомендаций запросом `GET /api/products/recommendations?barcode=` + `encodeURIComponent(p.barcode)`. Каждый элемент содержит `{product, assessment}`. Карточка берёт первые два элемента, полный экран — до десяти. При нажатии передайте оба поля в `nav.push('product', view)`. Показывайте пустое состояние при `[]`.
-5. Оставьте `DEMO_PRODUCTS` в `src/data.js` для списка кнопок выбора демонстрационного кода. Эти кнопки проходят тот же `POST /api/scans`. Удалите прямой вызов Open Food Facts из пути сканирования и локальную оценку `isProductOk` из карточки и истории. Бэкенд сохраняет поля карточки. `image` и отдельные значения внутри `nutrition` могут быть `null`.
+4. Замените `getRecommendations` в карточке и на экране рекомендаций запросом `GET /api/v1/products/recommendations?barcode=` + `encodeURIComponent(p.barcode)`. Каждый элемент содержит `{product, assessment}`. Карточка берёт первые два элемента, полный экран — до десяти. При нажатии передайте оба поля в `nav.push('product', view)`. Показывайте пустое состояние при `[]`.
+5. Оставьте `DEMO_PRODUCTS` в `src/data.js` для списка кнопок выбора демонстрационного кода. Эти кнопки проходят тот же `POST /api/v1/scans`. Удалите прямой вызов Open Food Facts из пути сканирования и локальную оценку `isProductOk` из карточки и истории. Бэкенд сохраняет поля карточки. `image` и отдельные значения внутри `nutrition` могут быть `null`.
 
 ## Контракт HTTP
 
-Для защищённых маршрутов передавайте `Authorization: Bearer <accessToken>`. Сервер также устанавливает HttpOnly cookies `access_token` и `refresh_token`; refresh cookie ограничена путём `/api/auth`. Для мобильного клиента используйте токены из JSON-ответа и храните refresh-токен в SecureStore. Токен доступа действует 15 минут, refresh-токен — 7 дней. При повторном использовании refresh-токена сервер отзывает семейство токенов. Для тела запроса используйте `Content-Type: application/json`.
+Для защищённых маршрутов передавайте `Authorization: Bearer <accessToken>`. Сервер также устанавливает HttpOnly cookies `access_token` и `refresh_token`; refresh cookie ограничена путём `/api/v1/auth`. Для мобильного клиента используйте токены из JSON-ответа и храните refresh-токен в SecureStore. Токен доступа действует 15 минут, refresh-токен — 7 дней. При повторном использовании refresh-токена сервер отзывает семейство токенов. Для тела запроса используйте `Content-Type: application/json`.
 
 | Метод и адрес | Тело / параметры | Успешный ответ |
 | --- | --- | --- |
-| `POST /api/auth/register` | `name, surname, email, password` | `201`, профиль и токены |
-| `POST /api/auth/login` | `email, password` | `200`, `{tokenType, accessToken, expiresIn, refreshToken}` |
-| `POST /api/auth/refresh` | `refreshToken` | `200`, новый набор токенов |
-| `POST /api/auth/logout` | — | `204`; токены отозваны, профиль и списки сохранены |
-| `GET /api/me` | — | `200`, `{id, name, surname, email}` |
-| `PATCH /api/me` | `name, surname`, для смены e-mail также `email, currentPassword` | `200`, профиль |
-| `PUT /api/me/password` | `currentPassword, newPassword` | `204` |
-| `GET /api/lists` | — | `200`, массив списков |
-| `POST /api/lists` | `name` | `201`, список |
-| `GET /api/lists/{id}` | — | `200`, список |
-| `PUT/PATCH /api/lists/{id}` | `name` | `200`, переименованный список |
-| `DELETE /api/lists/{id}` | — | `204` |
-| `POST /api/lists/{id}/items` | `name` | `200`, обновлённый список |
-| `DELETE /api/lists/{id}/items?name=…` | Имя в URL | `200`, обновлённый список |
-| `POST /api/scans` | `barcode` | `200`, запись истории с карточкой и оценкой |
-| `GET /api/products?barcode=…` | Штрихкод сохранённого товара в URL | `200`, `{product, assessment}` |
-| `GET /api/products/recommendations?barcode=…` | Штрихкод сохранённого товара в URL | `200`, массив `{product, assessment}` |
-| `GET /api/history` | `q`, `page`, `pageSize` или `limit`, `offset` | `200`, массив записей; по умолчанию до 200 строк |
-| `DELETE /api/history/{id}` | — | `204` |
-| `DELETE /api/history` | — | `204` |
+| `POST /api/v1/auth/register` | `name, surname, email, password` | `201`, профиль и токены |
+| `POST /api/v1/auth/login` | `email, password` | `200`, `{tokenType, accessToken, expiresIn, refreshToken}` |
+| `POST /api/v1/auth/refresh` | `refreshToken` | `200`, новый набор токенов |
+| `POST /api/v1/auth/logout` | — | `204`; токены отозваны, профиль и списки сохранены |
+| `GET /api/v1/me` | — | `200`, `{id, name, surname, email}` |
+| `PATCH /api/v1/me` | `name, surname`, для смены e-mail также `email, currentPassword` | `200`, профиль |
+| `PUT /api/v1/me/password` | `currentPassword, newPassword` | `204` |
+| `GET /api/v1/lists` | — | `200`, массив списков |
+| `POST /api/v1/lists` | `name` | `201`, список |
+| `GET /api/v1/lists/{id}` | — | `200`, список |
+| `PUT/PATCH /api/v1/lists/{id}` | `name` | `200`, переименованный список |
+| `DELETE /api/v1/lists/{id}` | — | `204` |
+| `POST /api/v1/lists/{id}/items` | `name` | `200`, обновлённый список |
+| `DELETE /api/v1/lists/{id}/items?name=…` | Имя в URL | `200`, обновлённый список |
+| `POST /api/v1/scans` | `barcode` | `200`, запись истории с карточкой и оценкой |
+| `GET /api/v1/products?barcode=…` | Штрихкод сохранённого товара в URL | `200`, `{product, assessment}` |
+| `GET /api/v1/products/recommendations?barcode=…` | Штрихкод сохранённого товара в URL | `200`, массив `{product, assessment}` |
+| `GET /api/v1/history` | `q`, `page`, `pageSize` или `limit`, `offset` | `200`, массив записей; по умолчанию до 200 строк |
+| `DELETE /api/v1/history/{id}` | — | `204` |
+| `DELETE /api/v1/history` | — | `204` |
 
 Запись истории включает `scanCount`: число успешных сканирований этого товара пользователем.
 
-Пример ответа `POST /api/scans`:
+Пример ответа `POST /api/v1/scans`:
 
 ```json
 {
