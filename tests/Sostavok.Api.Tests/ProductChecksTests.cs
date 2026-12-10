@@ -44,4 +44,49 @@ public sealed class ProductChecksTests
             Assert.Empty(result.Lists[0].Found);
         }
     }
+    [Theory]
+    [InlineData("без молока, соль", "", "", "молоко", "noMatches")]
+    [InlineData("не содержит сахара и пшеницы", "", "", "сахар", "insufficientData")]
+    [InlineData("вода, сироп топинамбура", "", "", "сахар", "noMatches")]
+    [InlineData("начинка (пшеничной муки, соль)", "", "", "пшеница", "matches")]
+    [InlineData("соль, недоступно", "", "", "рыба", "insufficientData")]
+    [InlineData("маслом арахиса, соль", "", "", "арахис", "matches")]
+    [InlineData("мука, ...", "", "", "молоко", "insufficientData")]
+    public void HandlesNegationAndIncompleteLabels(
+        string ingredients, string allergens, string traces, string term, string expected)
+    {
+        var result = ProductChecks.Assess(new Product
+        {
+            Barcode = "1", Name = "Товар", Source = "demo",
+            Ingredients = ingredients, Allergens = allergens, Traces = traces
+        }, [new ListDto(Guid.NewGuid(), "Проверка", [term])]);
+
+        Assert.Equal(expected, result.Status);
+    }
+    [Theory]
+    [InlineData("соль", "", "en:milk", false, true, "available")]
+    [InlineData("соль. Может содержать следы: орехи, молоко.", "", "", false, true, "available")]
+    [InlineData("соль. Не содержит следов молока.", "", "", false, false, "available")]
+    [InlineData("соль. Содержит казеинат натрия.", "", "", true, false, "available")]
+    [InlineData("соль, ...", "en:milk", "", true, false, "partial")]
+    [InlineData("состав не указан", "", "en:milk", false, true, "missing")]
+    [InlineData("молоко (в составе начинки). Может содержать молоко.", "", "", true, true, "available")]
+    public void SeparatesDeclaredIngredientsAndPossibleTraces(
+        string ingredients, string allergens, string traces, bool direct, bool possible, string composition)
+    {
+        var result = ProductChecks.Assess(new Product
+        {
+            Barcode = "1", Name = "Товар", Source = "demo",
+            Ingredients = ingredients, Allergens = allergens, Traces = traces
+        }, [new ListDto(Guid.NewGuid(), "Проверка", ["молоко"])]);
+        var list = Assert.Single(result.Lists);
+
+        Assert.Equal(composition, result.CompositionData);
+        Assert.Equal(direct ? new[] { "молоко" } : [], list.DirectMatches);
+        Assert.Equal(possible ? new[] { "молоко" } : [], list.TraceMatches);
+        Assert.Equal(direct || possible ? "matches" : "noMatches", result.Status);
+        Assert.Contains("Проверьте упаковку", result.Message);
+        if (!direct && !possible)
+            Assert.Contains("не подтверждает безопасность", result.Message);
+    }
 }

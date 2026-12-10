@@ -52,9 +52,10 @@ public sealed record ProductDto(string Barcode, string Name, string Brand, strin
         new(product.Kcal, product.Proteins, product.Fat, product.Carbs), product.Source, product.UpdatedAt);
 }
 
-public sealed record ListAssessment(Guid ListId, string Name, string[] Found);
+public sealed record ListAssessment(Guid ListId, string Name, string[] Found,
+    string[] DirectMatches, string[] TraceMatches);
 
-public sealed record AssessmentDto(string Status, ListAssessment[] Lists);
+public sealed record AssessmentDto(string Status, ListAssessment[] Lists, string CompositionData, string Message);
 
 public sealed record ProductView(ProductDto Product, AssessmentDto Assessment);
 

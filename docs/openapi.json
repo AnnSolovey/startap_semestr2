@@ -1100,7 +1100,9 @@
       "AssessmentDto": {
         "required": [
           "status",
-          "lists"
+          "lists",
+          "compositionData",
+          "message"
         ],
         "type": "object",
         "properties": {
@@ -1112,6 +1114,12 @@
             "items": {
               "$ref": "#/components/schemas/ListAssessment"
             }
+          },
+          "compositionData": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
           }
         }
       },
@@ -1168,7 +1176,9 @@
         "required": [
           "listId",
           "name",
-          "found"
+          "found",
+          "directMatches",
+          "traceMatches"
         ],
         "type": "object",
         "properties": {
@@ -1180,6 +1190,18 @@
             "type": "string"
           },
           "found": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "directMatches": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "traceMatches": {
             "type": "array",
             "items": {
               "type": "string"

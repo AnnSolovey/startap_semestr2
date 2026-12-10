@@ -99,10 +99,16 @@ public sealed class ApiTests(ApiFixture fixture, ITestOutputHelper output) : ICl
         await CreateList(owner, "Мама", "Глютен");
         var milk = await Scan(owner, Milk);
         Assert.Equal("matches", Status(milk));
-        var checks = milk.GetProperty("assessment").GetProperty("lists");
-        Assert.Equal("Молоко", checks.EnumerateArray().Single(x => x.GetProperty("name").GetString() == "Я")
-            .GetProperty("found")[0].GetString());
-        Assert.Equal("noMatches", Status(await Scan(owner, "4600000000042")));
+        var assessment = milk.GetProperty("assessment");
+        var milkList = assessment.GetProperty("lists").EnumerateArray()
+            .Single(x => x.GetProperty("name").GetString() == "Я");
+        Assert.Equal("Молоко", milkList.GetProperty("found")[0].GetString());
+        Assert.Equal("Молоко", milkList.GetProperty("directMatches")[0].GetString());
+        Assert.Empty(milkList.GetProperty("traceMatches").EnumerateArray());
+        Assert.Equal("available", assessment.GetProperty("compositionData").GetString());
+        var unrelated = await Scan(owner, "4600000000042");
+        Assert.Equal("noMatches", Status(unrelated));
+        Assert.Contains("не подтверждает безопасность", unrelated.GetProperty("assessment").GetProperty("message").GetString());
         var repeated = await Scan(owner, Milk);
         var id = milk.GetProperty("id").GetGuid();
         Assert.Equal(id, repeated.GetProperty("id").GetGuid());
